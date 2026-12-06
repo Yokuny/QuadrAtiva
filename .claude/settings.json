@@ -3,5 +3,19 @@
   "enabledMcpjsonServers": ["context7", "asaas", "excalidraw"],
   "env": {
     "EXPRESS_SERVER_URL": "http://127.0.0.1:3050"
+  },
+  "plansDirectory": ".specs/plans",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PROJECT_DIR}/scripts/docs/sync-docs.mjs\" --context",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

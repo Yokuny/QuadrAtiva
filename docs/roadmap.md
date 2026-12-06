@@ -1,0 +1,62 @@
+# Roadmap
+
+Planejamento dos próximos passos e checklist do que ficou para trás. Direção, não compromisso: cada
+item novo vira `docs/features/<slug>/` quando começar (protocolo em `AGENTS.md`). O detalhe de cada
+pendência fica no `feature.md` ou no documento indicado; aqui só a ação, quem faz e a funcionalidade.
+
+## Agora
+
+| Item | Funcionalidade | Notas |
+| --- | --- | --- |
+| Base do monorepo: harness, API Fastify modular, app React + Capacitor, Postgres e regras de fronteira no CI | `foundation` | AD-001 a AD-005; começa pelo Specify da skill `tlc-spec-driven`. O processo de documentação já está montado |
+
+## Depois
+
+| Item | Notas |
+| --- | --- |
+| Pagamentos com o Asaas: subcontas, split, Conta Escrow e estorno parcial | `pagamentos`, AD-007. A spec espera as perguntas Q1 a Q12 e as provas no sandbox (abaixo) |
+| Funcionalidades do app por sessão do `briefing.md` (início, quadras, contratação, jogos, check-in, ranking, perfil, notificações) | Cada uma ganha slug e spec quando começar; tabelas e estados já estudados em `modelo-de-dados` |
+
+## A fazer
+
+`[ ]` aberto. Ao resolver, marque `[x]`, acrescente a data e mova para "Resolvidos".
+
+### Decidir — você
+
+Decisão de produto ou de negócio que só o usuário toma. As perguntas, com a recomendação de cada uma, estão em `docs/architecture/data-model.md` §10.
+
+- [ ] Responder Q1 a Q5: as cinco regras do briefing em conflito com o Asaas e o CDC (caução da arbitragem, 5% do time inocente, 30% do W.O., percentuais de retenção, liberação no cartão); as duas saídas de cada uma estão em `docs/architecture/data-model.md` §8 — `pagamentos`
+- [ ] Responder Q6 a Q12: quando o horário trava, antecedência máxima do jogo, desafio pago que ninguém aceita, subconta por documento, CPF do pagador, `apiKey` da subconta e parcelamento no lançamento — `pagamentos`
+- [ ] Responder Q13 a Q22: devedor da pendência, quem avalia quadra, árbitro e jogador, vaga e "Quero jogar", passe livre, raio do check-in, termos do glossário com †, membros do time, grade de 30 min, retenção de dados e antecipação do cartão — `modelo-de-dados`
+- [ ] Escolher o fornecedor do Postgres gerenciado (AD-004 deixa em aberto); as opções são levantadas no design — `foundation`
+- [ ] Escolher, entre as opções do design, o ORM ou query builder (Drizzle, Kysely ou SQL puro) e a fila de jobs (`pg-boss` ou tabela própria, Q23) — `foundation`
+
+### Validar e contratar — você
+
+Ação fora do repositório: conta, painel de terceiro, profissional contratado.
+
+- [ ] Validar com advogado os percentuais de retenção e a taxa que não volta (Q4) e quem é o devedor da pendência do W.O. (Q13) — `pagamentos`
+- [ ] Confirmar que a chave do MCP `asaas` em `.mcp.json` é de uma conta sandbox (o agente não consegue distinguir sandbox de produção pela configuração); as provas abaixo esperam isso — `pagamentos`
+- [ ] Definir com o contador o prazo legal de guarda do financeiro de quem pede exclusão (Q21) — `modelo-de-dados`
+
+### Provar no sandbox do Asaas — agente
+
+Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o go/no-go do AD-007. Só começam depois de confirmada a chave de sandbox (seção acima).
+
+- [ ] Provar `splitRefunds` com a garantia do escrow ainda ativa; se falhar, o AD-007 é revisto (plano B: PagBank) — `pagamentos`
+- [ ] Provar o estorno por recebedor em cartão parcelado (Q12) — `pagamentos`
+- [ ] Conferir o grão do escrow (`finish` libera todos os splits? com qual chave?) e o valor máximo de `daysToExpire` (Q7) — `pagamentos`
+- [ ] Conferir o `status` da cobrança depois de um estorno parcial e o filtro da lista por `externalReference` — `pagamentos`
+- [ ] Conferir se o Asaas Checkout hospedado aceita split, escrow e parcelamento (escopo PCI) — `pagamentos`
+
+### Ficou para trás — agente
+
+Complemento que o agente pode fazer depois, sem depender de decisão.
+
+- [ ] Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` e o `docs:check` no CI, quando o `package.json` da raiz existir (hoje o comando é `node scripts/docs/sync-docs.mjs`) — `foundation`
+- [ ] Abrir a spec da fundação pela `tlc-spec-driven` e levantar no design as opções de ORM, fila de jobs e fornecedor do Postgres — `foundation`
+- [ ] Skill de arquitetura do projeto e regras de fronteira automáticas no CI (AD-002) — `foundation`
+
+## Resolvidos
+
+- [x] 2026-12-06 — Processo de documentação trazido do Ethica: `docs/roadmap.md`, registro vivo por funcionalidade, índice gerado com hook de início de sessão, `AGENTS.md` e skill `quadrativa-docs` (AD-005, AD-008) — `foundation`

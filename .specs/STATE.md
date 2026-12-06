@@ -58,4 +58,12 @@
 - **Date**: 2026-11-24
 - **Status**: active
 
+### AD-008
+- **Decision**: Há dois checklists, com papéis separados. O `## Handoff` da `tlc-spec-driven` (`tasks.md` e este arquivo) diz onde retomar uma funcionalidade em execução. O `docs/roadmap.md` guarda toda ação que ficou para trás, de qualquer funcionalidade, em "A fazer" na seção do dono ("Decidir — você", "Validar e contratar — você", "Provar no sandbox do Asaas — agente", "Ficou para trás — agente"), e o que foi resolvido em "Resolvidos" com data. O detalhe da pendência fica no `feature.md` ou no documento que ele aponta; o roadmap tem só a ação, o dono e o slug. O processo de documentação do AD-005 (registro vivo, roadmap e índice gerado com hook) foi montado antes do resto da `foundation`, com o protocolo no `AGENTS.md` e na skill `quadrativa-docs`.
+- **Reason**: Já havia pendências espalhadas (23 perguntas abertas do modelo de dados, provas no sandbox do Asaas, itens "a definir" das ADs) sem lugar único nem dono. User: "traga para esse projeto o processo que é feito por /Users/yokuny/Documents/GitHub/Ethica/docs".
+- **Trade-off**: Uma pendência aparece em dois lugares (`feature.md` e roadmap) e é marcada nos dois. Sem `package.json`, o gerador roda por `node scripts/docs/sync-docs.mjs` e só aceita as áreas `docs`, `harness`, `infra`, `tests` e `evals` até existirem `apps/` e `packages/`.
+- **Scope**: `docs/`, `AGENTS.md`, `.claude/settings.json`, `scripts/docs/`, skill `quadrativa-docs`.
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff

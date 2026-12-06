@@ -1,0 +1,117 @@
+{
+  "gerado_por": "scripts/docs/sync-docs.mjs",
+  "features": [
+    {
+      "slug": "foundation",
+      "feature": "Fundação do Bora Jogar",
+      "descricao": "Base do projeto; hoje só o processo de documentação (roadmap, registro vivo, índice gerado); monorepo, API e app ainda sem spec",
+      "data": "2026-12-06",
+      "status": "em-andamento",
+      "areas": [
+        "harness",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-001",
+        "AD-002",
+        "AD-003",
+        "AD-004",
+        "AD-005",
+        "AD-006",
+        "AD-008"
+      ],
+      "spec": [],
+      "planos": [],
+      "doc": "features/foundation/feature.md"
+    },
+    {
+      "slug": "modelo-de-dados",
+      "feature": "Modelo de dados",
+      "descricao": "Estudo do banco PostgreSQL + PostGIS do Bora Jogar com glossário, tabelas, máquinas de estado, mapeamento do Asaas e diagramas",
+      "data": "2026-12-06",
+      "status": "parcial",
+      "areas": [
+        "docs"
+      ],
+      "decisoes": [
+        "AD-004",
+        "AD-007"
+      ],
+      "spec": [
+        ".specs/features/modelo-de-dados"
+      ],
+      "planos": [
+        ".specs/features/modelo-de-dados/plans/2026-11-24-modelo-de-dados.md"
+      ],
+      "doc": "features/modelo-de-dados/feature.md"
+    },
+    {
+      "slug": "pagamentos",
+      "feature": "Pagamentos com o Asaas",
+      "descricao": "Cobrança com split para subcontas, retenção na Conta Escrow e estorno parcial no Asaas; hoje só a pesquisa e a escolha do gateway",
+      "data": "2026-12-06",
+      "status": "planejado",
+      "areas": [
+        "docs"
+      ],
+      "decisoes": [
+        "AD-007"
+      ],
+      "spec": [],
+      "planos": [],
+      "doc": "features/pagamentos/feature.md"
+    }
+  ],
+  "planos_nao_arquivados": [],
+  "specs_sem_registro": [],
+  "decisoes": [
+    {
+      "id": "AD-001",
+      "decisao": "TypeScript em todo o monorepo (app, web, API, workers e pacotes compartilhados).",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-002",
+      "decisao": "Backend em Fastify puro, como monólito modular, sem framework opinativo (sem NestJS). A arquitetura é imposta por uma skill do projeto + `AG",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-003",
+      "decisao": "App em React + Capacitor para Android e iOS, com o mesmo código publicado também como versão web funcional, totalmente mobile-first.",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-004",
+      "decisao": "Banco relacional PostgreSQL (com PostGIS), gerenciado. Fornecedor de hospedagem ainda não definido.",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-005",
+      "decisao": "O fluxo de spec é a skill `tlc-spec-driven` (Specify → Design → Tasks → Execute, com scripts de verificação e verificador independente). Do",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-006",
+      "decisao": "Trabalho direto na `main`, sem branch nem Pull Request. Depois do gate verde, o agente commita e faz `git push origin main` sem perguntar. C",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-007",
+      "decisao": "Gateway de pagamento é o Asaas. Cada recebedor (quadra, árbitro, jogador de aluguel) é uma subconta Asaas em nome próprio; cada cobrança usa",
+      "data": "2026-11-24",
+      "status": "active"
+    },
+    {
+      "id": "AD-008",
+      "decisao": "Há dois checklists, com papéis separados. O `## Handoff` da `tlc-spec-driven` (`tasks.md` e este arquivo) diz onde retomar uma funcionalidad",
+      "data": "2026-12-06",
+      "status": "active"
+    }
+  ]
+}
