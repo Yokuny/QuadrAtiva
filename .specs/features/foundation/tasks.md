@@ -288,8 +288,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Variável ausente ou inválida encerra a partida e aparece na mensagem
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Variável ausente ou inválida encerra a partida e aparece na mensagem
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
