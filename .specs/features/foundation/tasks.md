@@ -307,9 +307,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] 400, 404 e 500 saem no formato do contrato
-- [ ] O 500 não vaza mensagem, SQL nem pilha
-- [ ] Gate passa: `pnpm vitest run`
+- [x] 400, 404 e 500 saem no formato do contrato
+- [x] O 500 não vaza mensagem, SQL nem pilha
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
