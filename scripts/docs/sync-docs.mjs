@@ -286,7 +286,8 @@ function renderContext({ features, inbox, specsSemDoc, errors }) {
       `[docs] Planos não arquivados em .specs/plans/: ${inbox.map((p) => p.arquivo.split('/').pop()).join(', ')}`,
     );
   if (specsSemDoc.length) out.push(`[docs] .specs sem feature.md: ${specsSemDoc.join(', ')}`);
-  if (errors.length) out.push(`[docs] ${errors.length} erro(s) de validação — rode node scripts/docs/sync-docs.mjs --check.`);
+  if (errors.length)
+    out.push(`[docs] ${errors.length} erro(s) de validação — rode node scripts/docs/sync-docs.mjs --check.`);
   out.push(
     '[docs] Antes de implementar: leia o feature.md e os planos/specs das features relacionadas. Ao concluir: skill quadrativa-docs (feature.md + docs/roadmap.md).',
   );
@@ -331,7 +332,8 @@ if (checkOnly) {
     [INDEX_MD, indexMd],
     [INDEX_JSON, indexJson],
   ].filter(([path, content]) => !existsSync(path) || readFileSync(path, 'utf8') !== content);
-  for (const [path] of stale) console.error(`[sync-docs] ${rel(path)} desatualizado — rode node scripts/docs/sync-docs.mjs.`);
+  for (const [path] of stale)
+    console.error(`[sync-docs] ${rel(path)} desatualizado — rode node scripts/docs/sync-docs.mjs.`);
   if (errors.length || stale.length) process.exit(1);
   console.log(`[sync-docs] ok — ${features.length} features, ${decisions.length} decisões.`);
   process.exit(0);

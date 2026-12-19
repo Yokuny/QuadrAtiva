@@ -11,13 +11,13 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Design**: `.specs/features/foundation/design.md`
 **Status**: In Progress
 **Approved**: 2026-12-19 - user: "Aprovo, com agentes"
-**Build**: `node scripts/docs/sync-docs.mjs --check`
+**Build**: `pnpm typecheck`; `pnpm lint`; `pnpm docs:check`
 **Run unit**: `pnpm vitest run --project unit --reporter=verbose`
 **Run structural**: `pnpm vitest run --project structural --reporter=verbose`
 **Run integration**: `pnpm vitest run --project integration --reporter=verbose`
 **Run e2e**: `pnpm playwright test --reporter=list`
 
-O repositório ainda não tem código, então `**Build**` começa só com a verificação dos docs. A T1 acrescenta tipos e lint, e a T19 o build da web.
+`**Build**` tem tipos, lint e docs desde a T1; a T19 acrescenta o build da web.
 
 ---
 
@@ -90,10 +90,10 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] `pnpm install`, tipos e lint terminam com código zero
-- [ ] `pnpm docs:check` funciona
-- [ ] Compatibilidade das ferramentas com o TypeScript escolhido registrada; versões fixadas
-- [ ] Gate passa: tipos, lint e `node scripts/docs/sync-docs.mjs --check`
+- [x] `pnpm install`, tipos e lint terminam com código zero
+- [x] `pnpm docs:check` funciona
+- [x] Compatibilidade das ferramentas com o TypeScript escolhido registrada; versões fixadas
+- [x] Gate passa: tipos, lint e `node scripts/docs/sync-docs.mjs --check`
 
 **Tests**: none
 **Gate**: build

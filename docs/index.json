@@ -28,7 +28,9 @@
       "status": "em-andamento",
       "areas": [
         "harness",
-        "docs"
+        "docs",
+        "infra",
+        "tests"
       ],
       "decisoes": [
         "AD-001",

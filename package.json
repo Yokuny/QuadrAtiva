@@ -1,0 +1,25 @@
+{
+  "name": "quadrativa",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --include-workspace-root --no-sort exec tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check . --write",
+    "test": "vitest run",
+    "docs:sync": "node scripts/docs/sync-docs.mjs",
+    "docs:check": "node scripts/docs/sync-docs.mjs --check",
+    "docs:context": "node scripts/docs/sync-docs.mjs --context"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

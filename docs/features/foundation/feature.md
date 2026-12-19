@@ -4,14 +4,14 @@ slug: foundation
 descricao: Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web
 data: 2026-12-19
 status: em-andamento
-areas: [harness, docs]
+areas: [harness, docs, infra, tests]
 decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009]
 spec: [.specs/features/foundation]
 ---
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`
+**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -41,6 +41,17 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 - `.claude/skills/quadrativa-docs/SKILL.md` — detalhe da descoberta e do registro, com as regras do roadmap.
 - `scripts/docs/sync-docs.mjs` — gerador e validador do índice, Node puro, sem dependências.
 
+### `infra`
+
+- `package.json`, `pnpm-workspace.yaml` — raiz do workspace pnpm, com versões exatas e os atalhos do repositório.
+- `tsconfig.base.json` — base de todo workspace. O Node 24 executa `.ts` direto, sem build nem `tsx`; por isso os imports relativos levam a extensão `.ts` e só entra sintaxe apagável (`erasableSyntaxOnly`).
+- `biome.json` — lint e formatação, só sobre código e configuração da raiz.
+- TypeScript 7.1.2 conferido com Vitest 5.1.2, Biome 2.6.11, dependency-cruiser 18.9.1, Kysely 0.29.10, kysely-codegen 0.20.0, `pg` 8.23.1 e Zod 4.6.7: nenhuma ferramenta pediu versão anterior.
+
+### `tests`
+
+- `vitest.config.ts` — projetos `unit`, `structural` e `integration`, separados pelo sufixo do arquivo de teste.
+
 ### `docs`
 
 - `docs/roadmap.md` — vivo, editado à mão a cada tarefa.
@@ -50,7 +61,10 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ## Como testar
 
 ```
-node scripts/docs/sync-docs.mjs --check
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm docs:check
 ```
 
 - Conferência manual: abrir uma sessão nova do Claude Code e ver as linhas `[docs]` no contexto inicial.
@@ -58,7 +72,7 @@ node scripts/docs/sync-docs.mjs --check
 ## Pendências
 
 - [ ] Executar as 30 tarefas da fundação pela `tlc-spec-driven`.
-- [ ] Atalhos `pnpm docs:*` e `docs:check` no CI quando existir o `package.json` da raiz.
+- [ ] `docs:check` no CI; os atalhos `pnpm docs:*` já existem.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
 - [ ] Skill de arquitetura do projeto e regras de fronteira no CI (AD-002).

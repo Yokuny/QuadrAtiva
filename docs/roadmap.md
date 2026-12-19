@@ -57,11 +57,12 @@ Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o
 
 Complemento que o agente pode fazer depois, sem depender de decisão.
 
-- [ ] Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` e o `docs:check` no CI, quando o `package.json` da raiz existir (hoje o comando é `node scripts/docs/sync-docs.mjs`) — `foundation`
+- [ ] `docs:check` no CI — `foundation`
 - [ ] Skill de arquitetura do projeto e regras de fronteira automáticas no CI (AD-002) — `foundation`
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` — `foundation`
 - [x] 2026-12-19 — Tarefas da fundação aprovadas — `foundation`
 - [x] 2026-12-19 — Design da fundação aprovado — `foundation`
 - [x] 2026-12-19 — Spec da demonstração aprovada — `demonstracao`

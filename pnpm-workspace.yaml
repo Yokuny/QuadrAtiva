@@ -1,0 +1,6 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Versões exatas: a atualização de uma dependência é sempre um commit próprio.
+savePrefix: ""
