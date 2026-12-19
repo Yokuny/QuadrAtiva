@@ -1,15 +1,17 @@
 // @vitest-environment jsdom
+import { onlineManager } from '@tanstack/react-query';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 import { api, failure, never, ok } from '../../tests/api.ts';
-import { CITIES, IRATI, UNIAO_DA_VITORIA } from '../../tests/cities.ts';
+import { CITIES, IRATI, SAO_MATEUS_DO_SUL, UNIAO_DA_VITORIA } from '../../tests/cities.ts';
 import { ARENA_IRATI, QUADRA_DO_PORTO } from '../../tests/courts.ts';
 import { renderApp } from '../../tests/render-app.tsx';
 
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+  onlineManager.setOnline(true);
 });
 
 const open = () => {
@@ -173,6 +175,20 @@ test('FND-02.8 filtro sem resultado mostra "Nenhuma quadra de <tipo> em <cidade>
   expect(screen.queryByText(/Ainda não há quadras/)).toBeNull();
 });
 
+test('FND-02.8 a contagem antiga da cidade não muda a mensagem do filtro', async () => {
+  // The first court of Irati was published after the app loaded the cities.
+  api.cities = () => ok(CITIES.map((city) => (city.id === IRATI.id ? { ...city, publishedCourtCount: 0 } : city)));
+  api.courts = ({ searchParams }) => ok(searchParams.get('type') === 'futsal' ? [] : [ARENA_IRATI]);
+  const { user } = open();
+  await chooseCity(user, 'São Mateus do Sul', 'Irati');
+  expect(await courtNames()).toEqual(['Arena Irati Society']);
+
+  await user.click(filter('Futsal'));
+
+  expect(await screen.findByText('Nenhuma quadra de futsal em Irati.')).toBeTruthy();
+  expect(screen.queryByText(/Ainda não há quadras/)).toBeNull();
+});
+
 test('FND-02.9 mostra carregamento no lugar da lista', async () => {
   let answer = (_response: Response) => {};
   api.courts = () =>
@@ -220,6 +236,46 @@ test('FND-02.10 falha ou 10 segundos sem resposta mostram o erro e "Tentar de no
 
   await wait(60_000);
   expect(silent).toHaveBeenCalledTimes(1);
+});
+
+test('FND-02.10 a falha ao voltar para uma lista já vista mostra o erro, não a lista antiga', async () => {
+  const working = api.courts;
+  const { user } = open();
+  await courtNames();
+  await user.click(filter('Futsal'));
+  await courtNames();
+  await chooseCity(user, 'São Mateus do Sul', 'Irati');
+  await courtNames();
+
+  api.courts = () => failure(500, 'internal_error');
+  await chooseCity(user, 'Irati', 'São Mateus do Sul');
+  expect(await screen.findByText('Não foi possível carregar as quadras.')).toBeTruthy();
+  expect(screen.queryByRole('list', { name: 'Quadras' })).toBeNull();
+  await user.click(filter('Todas'));
+  expect(await screen.findByText('Não foi possível carregar as quadras.')).toBeTruthy();
+  expect(screen.queryByRole('list', { name: 'Quadras' })).toBeNull();
+
+  let answer = (_response: Response) => {};
+  api.courts = () =>
+    new Promise((resolve) => {
+      answer = resolve;
+    });
+  await user.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+  expect(screen.getByText('Carregando quadras…')).toBeTruthy();
+  await act(async () => answer(await working(new URL(`http://api.test/cities/${SAO_MATEUS_DO_SUL.id}/courts`))));
+  expect(await courtNames()).toEqual(SAO_MATEUS_COURTS);
+});
+
+test('FND-02.10 sem conexão mostra o erro, não um carregamento sem fim', async () => {
+  const { user } = open();
+  await courtNames();
+  onlineManager.setOnline(false);
+  api.courts = () => Promise.reject(new TypeError('Failed to fetch'));
+
+  await chooseCity(user, 'São Mateus do Sul', 'Irati');
+
+  expect(await screen.findByText('Não foi possível carregar as quadras.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy();
 });
 
 test('FND-02.11 Tentar de novo repete a consulta', async () => {

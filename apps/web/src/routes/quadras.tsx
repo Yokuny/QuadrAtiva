@@ -119,23 +119,27 @@ function CourtList({ city, type }: { city: City; type: CourtType | undefined }) 
   const showComingSoon = useComingSoon();
   const queryClient = useQueryClient();
   const courts = useQuery(courtsQuery(city.id, type));
-  const cityIsGone = courts.error instanceof RequestError && courts.error.code === 'city_not_found';
+  // An empty answer to a filter does not say whether the city has courts of the other type; this one does.
+  const filterIsEmpty = type !== undefined && courts.isSuccess && courts.data.length === 0;
+  const allCourts = useQuery({ ...courtsQuery(city.id, undefined), enabled: filterIsEmpty });
+  const shown = filterIsEmpty ? allCourts : courts;
+  const cityIsGone = shown.error instanceof RequestError && shown.error.code === 'city_not_found';
 
   // The list of cities on the screen is old. The new one comes without this city, and the app goes back to the pilot.
   useEffect(() => {
     if (cityIsGone) queryClient.invalidateQueries({ queryKey: citiesQuery().queryKey });
   }, [cityIsGone, queryClient]);
 
-  if (!courts.data) {
-    return courts.isError ? (
-      <LoadError message="Não foi possível carregar as quadras." onRetry={() => courts.refetch()} />
+  // A list seen before stays in memory, and it is not shown as current when the new answer fails.
+  if (!courts.data || !shown.data || shown.isError) {
+    return shown.isError && !shown.isFetching ? (
+      <LoadError message="Não foi possível carregar as quadras." onRetry={() => shown.refetch()} />
     ) : (
       <Loading label="Carregando quadras…" />
     );
   }
 
-  // An empty answer to a filter does not say whether the city has courts of the other type; its count does.
-  if (courts.data.length === 0 && (!type || city.publishedCourtCount === 0)) {
+  if (shown.data.length === 0) {
     return (
       <EmptyState message={`Ainda não há quadras cadastradas em ${city.name}.`}>
         <button
@@ -151,7 +155,7 @@ function CourtList({ city, type }: { city: City; type: CourtType | undefined }) 
 
   return (
     <>
-      {type && courts.data.length === 0 ? (
+      {filterIsEmpty ? (
         <EmptyState message={`Nenhuma quadra de ${COURT_TYPE_LABELS[type].toLowerCase()} em ${city.name}.`} />
       ) : (
         <ul aria-label="Quadras" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
