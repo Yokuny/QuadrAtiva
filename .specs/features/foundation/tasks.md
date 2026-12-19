@@ -560,9 +560,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] 14000 centavos aparecem como R$ 140,00/h
-- [ ] Sem nota nem horários livres
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] 14000 centavos aparecem como R$ 140,00/h
+- [x] Sem nota nem horários livres
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
