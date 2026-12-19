@@ -15,6 +15,7 @@ export const steps = [
   { name: 'tipos', command: ['pnpm', 'typecheck'] },
   { name: 'lint e formatação', command: ['pnpm', 'lint'] },
   { name: 'índice de docs', command: ['pnpm', 'docs:check'] },
+  { name: 'tipos do banco', command: ['pnpm', 'db:codegen', '--verify'], group: 'banco' },
   { name: 'testes', command: ['pnpm', 'test'], group: 'banco' },
 ];
 

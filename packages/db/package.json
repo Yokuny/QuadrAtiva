@@ -4,11 +4,15 @@
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
+  "scripts": {
+    "codegen": "node --env-file-if-exists=../../.env scripts/codegen.ts"
+  },
   "dependencies": {
     "kysely": "0.29.10",
     "pg": "8.23.1"
   },
   "devDependencies": {
-    "@types/pg": "8.23.1"
+    "@types/pg": "8.23.1",
+    "kysely-codegen": "0.20.0"
   }
 }

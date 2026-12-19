@@ -1,9 +1,10 @@
 import { Kysely, PostgresDialect, sql } from 'kysely';
 import pg from 'pg';
+import type { DB } from './generated.ts';
 
 export { sql };
 
-export type Db = Kysely<unknown>;
+export type Db = Kysely<DB>;
 
 const CONNECTION_TIMEOUT_MS = 5_000;
 

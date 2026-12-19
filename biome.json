@@ -11,6 +11,7 @@
       "packages/**",
       "scripts/**",
       "tests/**",
+      "!packages/db/src/generated.ts",
       "!.mcp.json",
       "!skills-lock.json"
     ]

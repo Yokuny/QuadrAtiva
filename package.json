@@ -15,6 +15,7 @@
     "test": "vitest run",
     "db:up": "docker compose up --detach --wait",
     "db:migrate": "node --env-file-if-exists=.env packages/db/src/migrate.ts",
+    "db:codegen": "pnpm --filter @quadrativa/db run codegen",
     "docs:sync": "node scripts/docs/sync-docs.mjs",
     "docs:check": "node scripts/docs/sync-docs.mjs --check",
     "docs:context": "node scripts/docs/sync-docs.mjs --context"
