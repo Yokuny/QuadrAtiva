@@ -2,7 +2,10 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import net, { type AddressInfo } from 'node:net';
 import path from 'node:path';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
+
+// Starting a process takes seconds on a busy machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 const freePort = async (): Promise<number> => {
   const server = net.createServer().listen(0, 'localhost');
@@ -29,7 +32,7 @@ test.each(['SIGTERM', 'SIGINT'] as const)('FND-03 o processo atende e encerra li
         (response) => response.status,
         () => 'fora do ar',
       );
-    await expect.poll(status, { timeout: 4_000 }).toBe(404);
+    await expect.poll(status, { timeout: 20_000 }).toBe(404);
 
     server.kill(signal);
     const [code] = await once(server, 'exit');

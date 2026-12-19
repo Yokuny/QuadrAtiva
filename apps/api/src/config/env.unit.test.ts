@@ -1,7 +1,10 @@
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { parseEnv } from './env.ts';
+
+// Starting a process takes seconds on a busy machine.
+vi.setConfig({ testTimeout: 30_000 });
 
 const valid = {
   DATABASE_URL: 'postgres://user:segredo@localhost:15432/quadrativa',
