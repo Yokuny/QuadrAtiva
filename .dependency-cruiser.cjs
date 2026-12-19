@@ -58,6 +58,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
+    // The build runs at the same time in the gate and rewrites this folder during the scan.
+    exclude: { path: '^apps/[^/]+/dist/' },
     // An `import type` is a dependency like any other.
     tsPreCompilationDeps: true,
     enhancedResolveOptions: { exportsFields: ['exports'], conditionNames: ['import', 'node', 'default', 'types'] },

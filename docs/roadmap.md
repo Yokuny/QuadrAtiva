@@ -34,6 +34,7 @@ Decisão de produto ou de negócio que só o usuário toma. As perguntas, com a 
 - [ ] Responder Q13 a Q22: devedor da pendência, quem avalia quadra, árbitro e jogador, vaga e "Quero jogar", passe livre, raio do check-in, termos do glossário com †, membros do time, grade de 30 min, retenção de dados e antecipação do cartão — `modelo-de-dados`
 - [ ] Escolher o fornecedor do Postgres gerenciado (AD-004 deixa em aberto), quando a publicação começar — `foundation`
 - [ ] Escolher a fila de jobs (`pg-boss` ou tabela própria, Q23), na primeira funcionalidade com prazo — `foundation`
+- [ ] Aprovar ou negar as "skills" que `@tanstack/react-router` e `@tanstack/router-plugin` pedem para instalar (`pnpm approve`); sem resposta, o pnpm só avisa a cada instalação — `foundation`
 
 ### Validar e contratar — você
 
@@ -62,6 +63,7 @@ Complemento que o agente pode fazer depois, sem depender de decisão.
 
 ## Resolvidos
 
+- [x] 2026-12-19 — App web com as seis abas, escolha de cidade e lista de quadras — `foundation`
 - [x] 2026-12-19 — Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` — `foundation`
 - [x] 2026-12-19 — Tarefas da fundação aprovadas — `foundation`
 - [x] 2026-12-19 — Design da fundação aprovado — `foundation`

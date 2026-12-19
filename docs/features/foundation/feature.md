@@ -131,7 +131,7 @@ pnpm dev
 
 ## Pendências
 
-- Limitação aceita: com o armazenamento do aparelho bloqueado, a cidade escolhida dura só enquanto a tela Quadras está aberta.
+- Limitação, por escolha do agente: com o armazenamento do aparelho bloqueado, a cidade escolhida dura só enquanto a tela Quadras está aberta.
 - O `@tanstack/react-query` está na 5.108.8 porque o pnpm recusa versão publicada há menos de um dia, e a 5.108.9 tinha acabado de sair. Essa regra não é contornada com exceção no `pnpm-workspace.yaml`.
 - [ ] Executar as tarefas restantes da fundação pela `tlc-spec-driven`; o andamento está em `.specs/features/foundation/tasks.md`.
 - [ ] `docs:check` no CI; os atalhos `pnpm docs:*` já existem.
