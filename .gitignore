@@ -6,4 +6,5 @@ ACC.md
 *.local
 coverage/
 dist/
+test-results/
 !.env.example

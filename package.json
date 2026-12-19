@@ -15,6 +15,7 @@
     "format": "biome check . --write",
     "boundaries": "depcruise apps packages scripts tests --config .dependency-cruiser.cjs",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "dev": "node scripts/dev.mjs",
     "dev:api": "node --env-file-if-exists=.env --watch apps/api/src/server.ts",
     "dev:web": "pnpm --filter @quadrativa/web run dev",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "dependency-cruiser": "18.9.1",
     "typescript": "7.1.2",

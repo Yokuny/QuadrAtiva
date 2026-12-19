@@ -19,6 +19,8 @@ export const steps = [
   { name: 'build da web', command: ['pnpm', 'build'] },
   { name: 'tipos do banco', command: ['pnpm', 'db:codegen', '--verify'], group: 'banco' },
   { name: 'testes', command: ['pnpm', 'test'], group: 'banco' },
+  // Own database, ports and build folder, so it shares nothing with the others.
+  { name: 'navegador', command: ['pnpm', 'test:e2e'] },
 ];
 
 /**

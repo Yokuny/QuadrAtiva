@@ -600,9 +600,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Sem rolagem horizontal nas três larguras
-- [ ] Nome de 80 caracteres não corta preço nem tipo
-- [ ] Gate passa: `pnpm check`
+- [x] Sem rolagem horizontal nas três larguras
+- [x] Nome de 80 caracteres não corta preço nem tipo
+- [x] Gate passa: `pnpm check`
 
 **Tests**: e2e
 **Gate**: build
