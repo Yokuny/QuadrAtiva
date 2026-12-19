@@ -5,6 +5,11 @@ import fastify, { type FastifyInstance } from 'fastify';
 import { answerMalformedHttp, registerErrorHandling, sendError } from './http/errors.ts';
 import { healthRoutes } from './http/health.routes.ts';
 import { type LogStream, logWithoutHooks, registerRequestLog, requestLogOptions } from './http/request-log.ts';
+import { citiesRoutes } from './modules/courts/cities.routes.ts';
+import { createCourtsRepository } from './modules/courts/courts.repository.ts';
+import { createCourtsService } from './modules/courts/courts.service.ts';
+import { createGeoRepository } from './modules/geo/geo.repository.ts';
+import { createGeoService } from './modules/geo/geo.service.ts';
 
 export type AppOptions = {
   db: Db;
@@ -36,5 +41,9 @@ export const buildApp = ({ db, corsOrigins, logStream }: AppOptions): FastifyIns
   // Not strict: the strict one answers an incomplete preflight in plain text, outside the error contract.
   app.register(cors, { origin: corsOrigins, strictPreflight: false });
   app.register(healthRoutes(db));
+
+  const geo = createGeoService(createGeoRepository(db));
+  const courts = createCourtsService(createCourtsRepository(db), geo);
+  app.register(citiesRoutes(courts));
   return app;
 };

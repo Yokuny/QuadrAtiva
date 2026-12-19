@@ -387,8 +387,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Quadra não publicada fica fora da contagem
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Quadra não publicada fica fora da contagem
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
