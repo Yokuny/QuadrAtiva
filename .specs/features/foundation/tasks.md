@@ -621,7 +621,7 @@ T26 → T27 → T28 → T29 → T30
 **Done when**:
 
 - [ ] Execução verde no GitHub para o commit
-- [ ] Gate passa: `pnpm check`
+- [x] Gate passa: `pnpm check`
 
 **Tests**: none
 **Gate**: build
