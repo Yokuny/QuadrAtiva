@@ -883,7 +883,7 @@ Proof: run integration | ✓ FND-08.4 quadra não publicada fica fora da lista e
 ## Handoff
 
 **Settled mid-build:** portas trocadas para web 15273 e API 18180, porque o FieldDesk usa 15173 e 18080 na mesma máquina
-**Dispatched:** batch 1 (T1 a T10) sobre `814032f`, returned em `4492806`; batch 2 (T11 a T18) sobre `45985c7`, returned em `6d37fa2`; batch 3 (T19 a T26) sobre `4b2c079`, returned em `917381e`; batch 4 (fase 5, T27 a T30) sobre o commit deste registro
+**Dispatched:** batch 1 (T1 a T10) sobre `814032f`, returned em `4492806`; batch 2 (T11 a T18) sobre `45985c7`, returned em `6d37fa2`; batch 3 (T19 a T26) sobre `4b2c079`, returned em `917381e`; batch 4 (T27 a T30) sobre `6e8adab`, returned em `1f75c5a`; Verifier sobre o commit deste registro
 **Walked:** none
 
 ---
