@@ -406,9 +406,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Filtro, ordem com acento e só publicadas
-- [ ] 400 e 404 cobertos
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Filtro, ordem com acento e só publicadas
+- [x] 400 e 404 cobertos
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full

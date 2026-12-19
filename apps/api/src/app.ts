@@ -7,6 +7,7 @@ import { healthRoutes } from './http/health.routes.ts';
 import { type LogStream, logWithoutHooks, registerRequestLog, requestLogOptions } from './http/request-log.ts';
 import { citiesRoutes } from './modules/courts/cities.routes.ts';
 import { createCourtsRepository } from './modules/courts/courts.repository.ts';
+import { courtsRoutes } from './modules/courts/courts.routes.ts';
 import { createCourtsService } from './modules/courts/courts.service.ts';
 import { createGeoRepository } from './modules/geo/geo.repository.ts';
 import { createGeoService } from './modules/geo/geo.service.ts';
@@ -45,5 +46,6 @@ export const buildApp = ({ db, corsOrigins, logStream }: AppOptions): FastifyIns
   const geo = createGeoService(createGeoRepository(db));
   const courts = createCourtsService(createCourtsRepository(db), geo);
   app.register(citiesRoutes(courts));
+  app.register(courtsRoutes(courts));
   return app;
 };
