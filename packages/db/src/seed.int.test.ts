@@ -129,3 +129,15 @@ test('FND-04.6 seed em produção falha sem gravar', async () => {
   expect(refused.stderr).toContain('produção');
   expect(await db.selectFrom('courts').select('id').execute()).toEqual([]);
 });
+
+test.each(['Production', 'prod', 'staging', ''])(
+  'FND-04.6 fora de desenvolvimento e teste o seed também falha sem gravar (%j)',
+  async (environment) => {
+    expect(runSeed(environment).status).toBe(1);
+    expect(await db.selectFrom('courts').select('id').execute()).toEqual([]);
+  },
+);
+
+test('FND-04.6 o ambiente de teste aceita o seed', () => {
+  expect(runSeed('test').status).toBe(0);
+});

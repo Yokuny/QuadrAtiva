@@ -140,7 +140,10 @@ export const seed = async (db: Db): Promise<number> =>
 
 // pnpm db:seed
 if (import.meta.main) {
-  if (process.env.NODE_ENV === 'production') throw new Error('Dados de exemplo não entram em produção.');
+  // Only the known environments: a mistyped `production` must not receive fictional courts.
+  if (!['development', 'test'].includes(process.env.NODE_ENV ?? '')) {
+    throw new Error('Dados de exemplo só entram com NODE_ENV development ou test, nunca em produção.');
+  }
   const url = process.env.DATABASE_URL;
   if (!url) throw new Error('DATABASE_URL ausente.');
   await using db = createDb(url);
