@@ -503,8 +503,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] "uniao" encontra "União da Vitória"
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] "uniao" encontra "União da Vitória"
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
