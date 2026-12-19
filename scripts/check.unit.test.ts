@@ -24,6 +24,30 @@ test('FND-05.1 o gate com todas as etapas certas termina com código zero', () =
   expect(gate.stdout).toContain('✓ segunda');
 });
 
+test('FND-05.1 o gate tem todas as etapas', () => {
+  const read = spawnSync(
+    'node',
+    [
+      '--input-type=module',
+      '-e',
+      `import { steps } from './scripts/check.mjs'; console.log(JSON.stringify(steps.map(({ command }) => command.join(' '))));`,
+    ],
+    { encoding: 'utf8' },
+  );
+
+  // A step taken out of the gate by mistake would leave it green.
+  expect(JSON.parse(read.stdout).sort()).toEqual([
+    'pnpm boundaries',
+    'pnpm build',
+    'pnpm db:codegen --verify',
+    'pnpm docs:check',
+    'pnpm lint',
+    'pnpm test',
+    'pnpm test:e2e',
+    'pnpm typecheck',
+  ]);
+});
+
 test('FND-05.2 uma etapa que falha derruba o gate', () => {
   const gate = runGate([
     { name: 'passa', command: exits(0) },
