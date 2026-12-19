@@ -60,11 +60,17 @@ test('FND-06.4 a aba atual é destacada e indicada a leitores de tela', async ()
   const [ranking, ...others] = await current();
   expect(ranking?.textContent).toBe('Ranking');
   expect(others).toEqual([]);
-  expect(ranking?.className).not.toBe((await tabs()).getByRole('link', { name: 'Jogos' }).className);
+  const highlighted = async () =>
+    (await tabs())
+      .getAllByRole('link')
+      .filter((link) => link.classList.contains('border-floor') && link.classList.contains('font-bold'))
+      .map((link) => link.textContent);
+  expect(await highlighted()).toEqual(['Ranking']);
 
   await user.click((await tabs()).getByRole('link', { name: 'Jogos' }));
   await screen.findByRole('heading', { level: 1, name: 'Jogos' });
   expect((await current()).map((link) => link.textContent)).toEqual(['Jogos']);
+  expect(await highlighted()).toEqual(['Jogos']);
 });
 
 test('FND-06.8 endereço inexistente mostra "Página não encontrada" e o link para Quadras', async () => {
