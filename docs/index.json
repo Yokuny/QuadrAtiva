@@ -23,7 +23,7 @@
     {
       "slug": "foundation",
       "feature": "Fundação do Bora Jogar",
-      "descricao": "Base do projeto; hoje a documentação, o monorepo com gate, os contratos e o banco com dados de exemplo. Faltam API, app web e CI",
+      "descricao": "Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI",
       "data": "2026-12-19",
       "status": "em-andamento",
       "areas": [
@@ -31,6 +31,7 @@
         "docs",
         "infra",
         "tests",
+        "apps/api",
         "packages/contracts",
         "packages/db"
       ],

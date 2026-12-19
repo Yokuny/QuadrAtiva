@@ -58,7 +58,7 @@ Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o
 Complemento que o agente pode fazer depois, sem depender de decisão.
 
 - [ ] `docs:check` no CI — `foundation`
-- [ ] Skill de arquitetura do projeto e regras de fronteira automáticas no CI (AD-002) — `foundation`
+- [ ] Skill de arquitetura do projeto, e o gate com as regras de fronteira no CI (AD-002); as regras já rodam no `pnpm check` — `foundation`
 
 ## Resolvidos
 

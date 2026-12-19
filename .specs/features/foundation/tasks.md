@@ -426,9 +426,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Cada regra tem um exemplo que a faz falhar
-- [ ] O repositório real passa
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Cada regra tem um exemplo que a faz falhar
+- [x] O repositório real passa
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: structural
 **Gate**: quick
