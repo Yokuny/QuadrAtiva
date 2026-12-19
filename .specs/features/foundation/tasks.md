@@ -11,13 +11,13 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 **Design**: `.specs/features/foundation/design.md`
 **Status**: In Progress
 **Approved**: 2026-12-19 - user: "Aprovo, com agentes"
-**Build**: `pnpm typecheck`; `pnpm lint`; `pnpm docs:check`
+**Build**: `pnpm typecheck`; `pnpm lint`; `pnpm docs:check`; `pnpm build`
 **Run unit**: `pnpm vitest run --project unit --reporter=verbose`
 **Run structural**: `pnpm vitest run --project structural --reporter=verbose`
 **Run integration**: `pnpm vitest run --project integration --reporter=verbose`
 **Run e2e**: `pnpm playwright test --reporter=list`
 
-`**Build**` tem tipos, lint e docs desde a T1; a T19 acrescenta o build da web.
+`**Build**` tem tipos, lint e docs desde a T1; o build da web entrou na T19.
 
 ---
 
@@ -446,8 +446,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] As seis abas abrem pelo endereço e marcam a atual
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] As seis abas abrem pelo endereço e marcam a atual
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick

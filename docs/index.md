@@ -23,13 +23,14 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Demonstração com dados mock](features/demonstracao/feature.md) | Seis abas preenchidas com dados mock e ações simuladas no aparelho, para validar o produto; hoje só a spec | planejado | 2026-12-19 | `docs` | [spec](../.specs/features/demonstracao) | — |
-| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI | em-andamento | 2026-12-19 | `harness` `docs` `infra` `tests` `apps/api` `packages/contracts` `packages/db` | [spec](../.specs/features/foundation) | — |
+| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI | em-andamento | 2026-12-19 | `harness` `docs` `infra` `tests` `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/foundation) | — |
 | [Modelo de dados](features/modelo-de-dados/feature.md) | Estudo do banco PostgreSQL + PostGIS do Bora Jogar com glossário, tabelas, máquinas de estado, mapeamento do Asaas e diagramas | parcial | 2026-12-06 | `docs` | [spec](../.specs/features/modelo-de-dados) | 1 |
 | [Pagamentos com o Asaas](features/pagamentos/feature.md) | Cobrança com split para subcontas, retenção na Conta Escrow e estorno parcial no Asaas; hoje só a pesquisa e a escolha do gateway | planejado | 2026-12-06 | `docs` | — | — |
 
 ## Por área
 
 - **`apps/api`** — [foundation](features/foundation/feature.md)
+- **`apps/web`** — [foundation](features/foundation/feature.md)
 - **`docs`** — [demonstracao](features/demonstracao/feature.md), [foundation](features/foundation/feature.md), [modelo-de-dados](features/modelo-de-dados/feature.md), [pagamentos](features/pagamentos/feature.md)
 - **`harness`** — [foundation](features/foundation/feature.md)
 - **`infra`** — [foundation](features/foundation/feature.md)

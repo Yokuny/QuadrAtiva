@@ -16,6 +16,7 @@ export const steps = [
   { name: 'lint e formatação', command: ['pnpm', 'lint'] },
   { name: 'fronteiras', command: ['pnpm', 'boundaries'] },
   { name: 'índice de docs', command: ['pnpm', 'docs:check'] },
+  { name: 'build da web', command: ['pnpm', 'build'] },
   { name: 'tipos do banco', command: ['pnpm', 'db:codegen', '--verify'], group: 'banco' },
   { name: 'testes', command: ['pnpm', 'test'], group: 'banco' },
 ];

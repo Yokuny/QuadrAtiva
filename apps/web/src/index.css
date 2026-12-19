@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@theme {
+  --font-sans: "Archivo Variable", "Arial", sans-serif;
+
+  --color-floor: #14563b;
+  --color-grass: #2a7a4b;
+  --color-wood: #b87324;
+  --color-line-yellow: #f2b705;
+  --color-line-blue: #7db4e6;
+
+  --color-page: #edf2ee;
+  --color-surface: #ffffff;
+  --color-ink: #14231b;
+  --color-muted: #4e6156;
+  --color-edge: #c9d6cd;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Two rings, so the focus shows on the floor and on the page alike. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+}

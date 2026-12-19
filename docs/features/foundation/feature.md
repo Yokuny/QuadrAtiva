@@ -4,7 +4,7 @@ slug: foundation
 descricao: Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI
 data: 2026-12-19
 status: em-andamento
-areas: [harness, docs, infra, tests, apps/api, packages/contracts, packages/db]
+areas: [harness, docs, infra, tests, apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009, AD-010]
 spec: [.specs/features/foundation]
 ---
