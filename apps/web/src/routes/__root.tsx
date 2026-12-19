@@ -1,4 +1,5 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
+import { ComingSoonProvider } from '../components/coming-soon-toast.tsx';
 import { FloorHeader } from '../components/floor-header.tsx';
 import { ScreenTitle } from '../components/screen-title.tsx';
 import { TabBar } from '../components/tab-bar.tsx';
@@ -7,13 +8,13 @@ export const Route = createRootRoute({ component: RootLayout, notFoundComponent:
 
 function RootLayout() {
   return (
-    <>
+    <ComingSoonProvider>
       {/* The space at the end keeps the last item of a screen above the tab bar. */}
       <div className="pb-[calc(6rem+env(safe-area-inset-bottom))]">
         <Outlet />
       </div>
       <TabBar />
-    </>
+    </ComingSoonProvider>
   );
 }
 
