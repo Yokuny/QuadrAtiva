@@ -658,9 +658,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Citada no `AGENTS.md`
-- [ ] Todo caminho citado existe, provado por teste
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Citada no `AGENTS.md`
+- [x] Todo caminho citado existe, provado por teste
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: structural
 **Gate**: quick

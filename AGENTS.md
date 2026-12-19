@@ -1,6 +1,6 @@
 # Bora Jogar (QuadrAtiva)
 
-App para Android, iOS e web (mobile-first) que liga times, quadras, árbitros e jogadores de aluguel da mesma cidade, com reserva e pagamento dentro do app. Produto e regras de negócio: `briefing.md`. O repositório ainda não tem código de aplicação: só documentação, decisões e estudos.
+App para Android, iOS e web (mobile-first) que liga times, quadras, árbitros e jogadores de aluguel da mesma cidade, com reserva e pagamento dentro do app. Produto e regras de negócio: `briefing.md`. Arquitetura e onde cada código mora: skill `quadrativa-architecture`.
 
 `CLAUDE.md` aponta para este arquivo: edite **só aqui**.
 
@@ -62,6 +62,7 @@ Em `.claude/skills/`; sem suporte a skills, leia o `SKILL.md` direto.
 | Skill | Quando |
 | --- | --- |
 | `quadrativa-docs` | Início de toda tarefa (descoberta) e ao concluir (registro, planos, roadmap) |
+| `quadrativa-architecture` | Antes de escrever ou mover código em `apps/` ou `packages/`: mapa, dependências e roteiros de módulo, tabela e tela |
 | `tlc-spec-driven` | Planejar e implementar funcionalidade: spec, design, tasks, execução e verificação |
 | `monorepo-management` | Montar e manter o monorepo (workspaces, builds, dependências) |
 | `capacitor-best-practices` | Configuração e plugins do Capacitor |

@@ -239,16 +239,16 @@ O projeto tem produto, decisões e modelo de dados, mas nenhum código. Sem uma 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| FND-01 | P1: Escolher a cidade | Specify | Pending |
-| FND-02 | P1: Ver as quadras da cidade | Specify | Pending |
-| FND-03 | P1: API de cidades e quadras | Specify | Pending |
-| FND-04 | P1: Banco versionado | Specify | Pending |
-| FND-05 | P1: Monorepo, gate e CI | Specify | Pending |
-| FND-06 | P2: Navegação completa com aviso "Em breve" | Specify | Pending |
-| FND-07 | P2: Arquitetura documentada para agentes | Specify | Pending |
-| FND-08 | Edge Cases | Specify | Pending |
+| FND-01 | P1: Escolher a cidade | Execute | Implementing |
+| FND-02 | P1: Ver as quadras da cidade | Execute | Implementing |
+| FND-03 | P1: API de cidades e quadras | Execute | Implementing |
+| FND-04 | P1: Banco versionado | Execute | Implementing |
+| FND-05 | P1: Monorepo, gate e CI | Execute | Implementing |
+| FND-06 | P2: Navegação completa com aviso "Em breve" | Execute | Implementing |
+| FND-07 | P2: Arquitetura documentada para agentes | Execute | Implementing |
+| FND-08 | Edge Cases | Execute | Implementing |
 
-**Coverage:** 8 total, 0 mapped to tasks, 8 unmapped (a fase Tasks ainda não começou).
+**Coverage:** 8 total, 8 mapped to tasks, 0 unmapped.
 
 ---
 

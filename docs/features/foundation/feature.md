@@ -1,7 +1,7 @@
 ---
 feature: Fundação do Bora Jogar
 slug: foundation
-descricao: Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida. Faltam e2e, CI e README
+descricao: Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida
 data: 2026-12-19
 status: em-andamento
 areas: [harness, docs, infra, tests, apps/api, apps/web, packages/contracts, packages/db]
@@ -24,7 +24,7 @@ spec: [.specs/features/foundation]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-- `pnpm check` verifica tipos, lint, formatação, fronteiras, índice de docs, build da web, tipos do banco e testes.
+- `pnpm check` verifica tipos, lint, formatação, fronteiras, índice de docs, build da web, tipos do banco, testes e o app no navegador. O CI roda o mesmo gate a cada push na `main`.
 - O Postgres local sobe por Docker, é criado por migrações com as 10 cidades e recebe 8 quadras de exemplo, que o comando recusa gravar em produção.
 - `packages/contracts` define o formato das respostas e dos erros da API.
 - A API lista as cidades com a contagem de quadras publicadas (`GET /cities`) e as quadras de uma cidade, com filtro por tipo (`GET /cities/:cityId/courts?type=`). `GET /health` diz se o banco responde.
@@ -35,7 +35,10 @@ spec: [.specs/features/foundation]
 - O app mostra o que fazer quando a cidade não tem quadra, quando o filtro não encontra nada e quando a API falha ou passa de 10 segundos.
 - As seis abas abrem pelo endereço. As cinco sem conteúdo e os controles sem função avisam "Em breve".
 
-O resto da fundação (testes no navegador, CI, README, skill de arquitetura) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
+- O `README.md` leva do clone ao app com quadras em 5 comandos, e um script prova isso em um clone novo.
+- A skill `quadrativa-architecture` diz onde cada código mora e como criar módulo, tabela e tela.
+
+As 30 tarefas de `.specs/features/foundation/tasks.md` estão feitas. Falta a verificação independente.
 
 ## Por que
 
@@ -51,11 +54,14 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 - `.claude/settings.json` — hook `SessionStart` que roda o gerador com `--context` e `plansDirectory` em `.specs/plans`.
 - `.claude/skills/quadrativa-docs/SKILL.md` — detalhe da descoberta e do registro, com as regras do roadmap.
 - `scripts/docs/sync-docs.mjs` — gerador e validador do índice, Node puro, sem dependências.
+- `.claude/skills/quadrativa-architecture/SKILL.md` — mapa de pastas, direção das dependências e roteiros. `tests/structural/architecture-skill.structural.test.ts` falha se ela citar um caminho que não existe: ao mover ou apagar arquivo citado, atualize a skill.
 
 ### `infra`
 
 - `package.json`, `pnpm-workspace.yaml` — raiz do workspace pnpm, com versões exatas e os atalhos do repositório.
 - `scripts/check.mjs` — o gate, `pnpm check`. Etapa nova é uma entrada na lista `steps`; etapas do mesmo `group` rodam em sequência e as outras ao mesmo tempo.
+- `.github/workflows/ci.yml` — o CI: cria o `.env` a partir do exemplo, sobe o Postgres do `docker-compose.yml` e roda `pnpm check`. As actions são fixadas pelo SHA.
+- `pnpm bootstrap` (`package.json`) — a primeira vez: cria o `.env` se não existe, sobe o banco, migra e grava os dados de exemplo.
 - `scripts/dev.mjs` — `pnpm dev`: sobe a API e a web juntas; Ctrl-C para as duas, e se uma termina sozinha a outra também para.
 - `docker-compose.yml` — Postgres 17 com PostGIS, só na máquina local; `pnpm db:up` termina com o banco pronto.
 - `.dependency-cruiser.cjs` — as regras de fronteira, rodadas por `pnpm boundaries`: entre módulos só o service ou o schema, sem ciclo entre módulos, banco só no repository, pacote não importa app, web não importa o banco, `kysely` e `pg` só em `packages/db`.
@@ -67,6 +73,8 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ### `tests`
 
 - `vitest.config.ts` — projetos `unit`, `structural` e `integration`, separados pelo sufixo do arquivo de teste.
+- `playwright.config.ts`, `tests/e2e/` — o app publicado, a API e o banco reais, em 360, 390 e 1280 px. Usam portas próprias (15274 e 18181) e o banco `<banco>_test_e2e`, recriado a cada execução por `tests/e2e/api.ts`; rodam com o `pnpm dev` aberto.
+- `tests/setup/readme-clone.sh` — roda os comandos do `README.md` em um clone do HEAD, com portas e projeto Docker próprios, e apaga tudo no fim. Fica fora do `pnpm check`: rode ao mudar o `README.md`, o `pnpm bootstrap` ou o `pnpm dev`.
 - `tests/structural/boundaries.structural.test.ts` — roda as regras de fronteira sobre exemplos que violam cada uma. Os exemplos são gravados em pasta temporária (`tests/structural/fixture.ts`), fora do repositório.
 - `tests/structural/table-ownership.structural.test.ts` — cada repository só toca as tabelas do próprio módulo. Os donos são lidos da tabela de `docs/architecture/data-model.md` §2: tabela nova entra lá primeiro.
 
@@ -118,10 +126,10 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ## Como testar
 
 ```
-pnpm db:up
-pnpm db:migrate
-pnpm db:seed
+pnpm bootstrap
+pnpm playwright install chromium
 pnpm check
+bash tests/setup/readme-clone.sh
 pnpm dev
 ```
 
@@ -133,16 +141,15 @@ pnpm dev
 
 - Limitação, por escolha do agente: com o armazenamento do aparelho bloqueado, a cidade escolhida dura só enquanto a tela Quadras está aberta.
 - O `@tanstack/react-query` está na 5.108.8 porque o pnpm recusa versão publicada há menos de um dia, e a 5.108.9 tinha acabado de sair. Essa regra não é contornada com exceção no `pnpm-workspace.yaml`.
-- [ ] Executar as tarefas restantes da fundação pela `tlc-spec-driven`; o andamento está em `.specs/features/foundation/tasks.md`.
-- [ ] `docs:check` no CI; os atalhos `pnpm docs:*` já existem.
-- Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
+- [ ] Verificação independente da fundação pela `tlc-spec-driven`.
+- Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
-- [ ] Skill de arquitetura do projeto, e o gate com as regras de fronteira no CI (AD-002). As regras já rodam no `pnpm check`.
 
 Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marque nos dois.
 
 ## Histórico
 
+- 2026-12-19 — Testes no navegador, CI, README com 5 comandos e skill de arquitetura (T27 a T30). `docs:check` e as fronteiras passam a rodar no CI, dentro do gate.
 - 2026-12-19 — App web: seis abas, escolha de cidade, lista de quadras com filtro e aviso "Em breve" (T19 a T26). `pnpm dev` sobe tudo e o build da web entrou no gate.
 - 2026-12-19 — API de cidades e quadras, com erros, log, saúde e CORS, e fronteiras da arquitetura no gate (T11 a T18).
 - 2026-12-19 — Raiz do monorepo, gate, contratos, Postgres local, migrações e dados de exemplo (T1 a T10).

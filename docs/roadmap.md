@@ -8,7 +8,7 @@ pendência fica no `feature.md` ou no documento indicado; aqui só a ação, que
 
 | Item | Funcionalidade | Notas |
 | --- | --- | --- |
-| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; 30 tarefas em execução (`.specs/features/foundation/tasks.md`) |
+| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; as 30 tarefas feitas (`.specs/features/foundation/tasks.md`); falta a verificação |
 
 ## Depois
 
@@ -58,11 +58,13 @@ Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o
 
 Complemento que o agente pode fazer depois, sem depender de decisão.
 
-- [ ] `docs:check` no CI — `foundation`
-- [ ] Skill de arquitetura do projeto, e o gate com as regras de fronteira no CI (AD-002); as regras já rodam no `pnpm check` — `foundation`
+- [ ] Verificação independente da fundação pela `tlc-spec-driven` — `foundation`
 
 ## Resolvidos
 
+- [x] 2026-12-19 — `docs:check` no CI, dentro do gate — `foundation`
+- [x] 2026-12-19 — Skill de arquitetura do projeto, e o gate com as regras de fronteira no CI (AD-002) — `foundation`
+- [x] 2026-12-19 — README com o passo a passo do clone ao app, provado em um clone novo — `foundation`
 - [x] 2026-12-19 — App web com as seis abas, escolha de cidade e lista de quadras — `foundation`
 - [x] 2026-12-19 — Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` — `foundation`
 - [x] 2026-12-19 — Tarefas da fundação aprovadas — `foundation`
