@@ -111,9 +111,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Uma etapa que falha faz o gate falhar, provado com etapa injetada
-- [ ] Etapas novas entram por uma lista
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Uma etapa que falha faz o gate falhar, provado com etapa injetada
+- [x] Etapas novas entram por uma lista
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
