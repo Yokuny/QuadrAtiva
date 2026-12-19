@@ -28,31 +28,24 @@ export function CourtCard({ court, onOpen }: { court: Court; onOpen: () => void 
   );
 }
 
-/** The court seen from above, with the floor of its type: the boards of futsal or the mown grass of society. */
+const FLOORS: Record<CourtType, string> = {
+  futsal: 'bg-[repeating-linear-gradient(90deg,#d39a50_0_9px,#b97f38_9px_10px)]',
+  society: 'bg-[repeating-linear-gradient(#2a7a4b_0_16px,#35905a_16px_32px)]',
+};
+
+/** The court seen from above, on the floor of its type: the boards of futsal or the mown grass of society. */
 function CourtPlan({ type }: { type: CourtType }) {
-  const futsal = type === 'futsal';
   return (
-    <svg
-      viewBox="0 0 80 128"
-      preserveAspectRatio="xMidYMid slice"
-      fill="none"
-      aria-hidden="true"
-      className={`w-20 shrink-0 self-stretch ${futsal ? 'bg-[#d39a50]' : 'bg-grass'}`}
-    >
-      {futsal ? (
-        <path d="M10-40V168M20-40V168M30-40V168M40-40V168M50-40V168M60-40V168M70-40V168" stroke="#b97f38" />
-      ) : (
-        <path d="M0-24H80M0 8H80M0 40H80M0 72H80M0 104H80M0 136H80" stroke="#35905a" strokeWidth="16" />
-      )}
-      <g stroke="#ffffff" strokeWidth="2">
+    <span className={`grid w-20 shrink-0 place-items-center ${FLOORS[type]}`}>
+      <svg viewBox="0 0 80 128" fill="none" stroke="#ffffff" strokeWidth="2" aria-hidden="true" className="w-full">
         <path d="M12 12H68V116H12ZM12 64H68" />
         <circle cx="40" cy="64" r="10" />
-        {futsal ? (
+        {type === 'futsal' ? (
           <path d="M24 12a16 16 0 0 0 32 0M24 116a16 16 0 0 1 32 0" />
         ) : (
           <path d="M24 12V28H56V12M24 116V100H56V116" />
         )}
-      </g>
-    </svg>
+      </svg>
+    </span>
   );
 }

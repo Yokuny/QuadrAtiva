@@ -42,7 +42,7 @@ export function CitySheet({ selectedId, onSelect, onClose }: CitySheetProps) {
       aria-labelledby="city-sheet-title"
       onClose={onClose}
       onClick={closeOnBackdrop}
-      className="m-0 mt-auto h-[85dvh] max-h-none w-full max-w-none overflow-hidden rounded-t-2xl bg-page text-ink backdrop:bg-ink/60 motion-safe:animate-rise sm:m-auto sm:h-[min(44rem,85dvh)] sm:max-w-lg sm:rounded-2xl"
+      className="m-0 mt-auto h-[85dvh] max-h-none w-full max-w-none overflow-hidden rounded-t-2xl bg-page text-ink backdrop:bg-ink/60 motion-safe:animate-sheet sm:m-auto sm:h-[min(44rem,85dvh)] sm:max-w-lg sm:rounded-2xl"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 pt-3 pr-2 pl-4">

@@ -1,7 +1,7 @@
 ---
 feature: Fundação do Bora Jogar
 slug: foundation
-descricao: Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI
+descricao: Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida. Faltam e2e, CI e README
 data: 2026-12-19
 status: em-andamento
 areas: [harness, docs, infra, tests, apps/api, apps/web, packages/contracts, packages/db]
@@ -11,7 +11,7 @@ spec: [.specs/features/foundation]
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `apps/api`, `packages/contracts`, `packages/db`
+**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -24,14 +24,18 @@ spec: [.specs/features/foundation]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-- `pnpm check` verifica tipos, lint, formatação, fronteiras, índice de docs, tipos do banco e testes.
+- `pnpm check` verifica tipos, lint, formatação, fronteiras, índice de docs, build da web, tipos do banco e testes.
 - O Postgres local sobe por Docker, é criado por migrações com as 10 cidades e recebe 8 quadras de exemplo, que o comando recusa gravar em produção.
 - `packages/contracts` define o formato das respostas e dos erros da API.
 - A API lista as cidades com a contagem de quadras publicadas (`GET /cities`) e as quadras de uma cidade, com filtro por tipo (`GET /cities/:cityId/courts?type=`). `GET /health` diz se o banco responde.
 - Todo erro da API sai no mesmo formato, sem detalhe interno. Cada requisição gera uma linha JSON no log, com o id que volta no cabeçalho `x-request-id`.
 - As fronteiras da arquitetura (AD-002) são verificadas no gate, e cada regra tem um exemplo que a viola.
 
-O resto da fundação (app web, CI, skill de arquitetura) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
+- O app web abre em Quadras: a pessoa escolhe a cidade, com busca sem acento, e vê as quadras dela, com filtro por tipo e preço da hora. A cidade fica salva no aparelho; o filtro volta para Todas ao recarregar.
+- O app mostra o que fazer quando a cidade não tem quadra, quando o filtro não encontra nada e quando a API falha ou passa de 10 segundos.
+- As seis abas abrem pelo endereço. As cinco sem conteúdo e os controles sem função avisam "Em breve".
+
+O resto da fundação (testes no navegador, CI, README, skill de arquitetura) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
 
 ## Por que
 
@@ -52,6 +56,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 
 - `package.json`, `pnpm-workspace.yaml` — raiz do workspace pnpm, com versões exatas e os atalhos do repositório.
 - `scripts/check.mjs` — o gate, `pnpm check`. Etapa nova é uma entrada na lista `steps`; etapas do mesmo `group` rodam em sequência e as outras ao mesmo tempo.
+- `scripts/dev.mjs` — `pnpm dev`: sobe a API e a web juntas; Ctrl-C para as duas, e se uma termina sozinha a outra também para.
 - `docker-compose.yml` — Postgres 17 com PostGIS, só na máquina local; `pnpm db:up` termina com o banco pronto.
 - `.dependency-cruiser.cjs` — as regras de fronteira, rodadas por `pnpm boundaries`: entre módulos só o service ou o schema, sem ciclo entre módulos, banco só no repository, pacote não importa app, web não importa o banco, `kysely` e `pg` só em `packages/db`.
 - `.env.example` — todas as variáveis, com valores de desenvolvimento; copie para `.env`.
@@ -76,6 +81,20 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 - `apps/api/src/modules/geo/` — cidades: a lista, com a piloto primeiro, e a busca por id.
 - `apps/api/src/modules/courts/` — quadras, e também `GET /cities`: a contagem vem da tabela dele, e `geo` importar `courts` fecharia um ciclo.
 - `apps/api/tests/` — a API de teste com o log em memória e a gravação de quadras. Os testes ficam ao lado do código.
+
+### `apps/web`
+
+- `apps/web/vite.config.ts` — porta fixa (`WEB_PORT`), `.env` da raiz e geração das rotas. Sem `VITE_API_URL` o dev e o build falham na partida.
+- `apps/web/package.json` — o build força `NODE_ENV=production`: o Vite lê o `.env` da raiz, que tem `development`, e sem isso empacotaria o React de desenvolvimento, com o dobro do tamanho.
+- `apps/web/src/routes/` — uma tela por arquivo. `apps/web/src/routeTree.gen.ts` é gerado a partir delas pelo Vite e vai no commit. Arquivo que começa com `-` (os testes) não vira rota.
+- `apps/web/src/routes/__root.tsx` — a moldura: abas, aviso "Em breve" e página não encontrada.
+- `apps/web/src/routes/quadras.tsx` — a tela de quadras. O filtro e a cidade vivem no estado dela.
+- `apps/web/src/lib/request.ts` — o único `fetch` do app: limite de 10 segundos, cancelamento e conferência pelo contrato. Tudo que não é a resposta certa vira erro.
+- `apps/web/src/query/` — as consultas. Sem nova tentativa automática, e sem conexão a consulta falha na hora em vez de esperar. A chave de `courts.ts` tem cidade e tipo, por isso resposta atrasada não aparece na cidade errada. O filtro por tipo roda no SQL, como no design.
+- `apps/web/src/lib/use-selected-city.ts` — a cidade salva no aparelho (`quadrativa.cityId`), com volta à piloto quando não há escolha, a cidade saiu da lista ou o armazenamento está bloqueado. Se a API responde `city_not_found`, a tela recarrega a lista e cai na mesma regra.
+- `apps/web/src/components/` — `city-sheet.tsx` (a folha, em `<dialog>` nativo), `court-card.tsx`, `coming-soon-toast.tsx` (`useComingSoon()` para todo controle sem função), `tab-bar.tsx`, `floor-header.tsx`, `empty-state.tsx`, `load-error.tsx` e `loading.tsx`.
+- `apps/web/src/index.css` — o tema, em variáveis do Tailwind 4. Visual próprio: o topo é o piso de uma quadra poliesportiva, com as linhas de cada esporte em uma cor, e o cartão mostra a quadra vista de cima, com tábuas no futsal e grama no society. Fonte Archivo, servida pelo app.
+- `apps/web/tests/` — `renderApp` monta o app inteiro em um endereço e `api.ts` faz o papel da API. Teste de tela começa com `// @vitest-environment jsdom`, para os outros não pagarem pelo DOM.
 
 ### `packages/contracts`
 
@@ -103,14 +122,17 @@ pnpm db:up
 pnpm db:migrate
 pnpm db:seed
 pnpm check
-pnpm dev:api
+pnpm dev
 ```
 
+- O app abre em `http://localhost:15273` (`WEB_PORT`). Para ver o erro de carregamento, pare só a API (`pnpm dev:api` e `pnpm dev:web` em terminais separados).
 - A API responde em `http://localhost:18180` (`API_PORT`): `/health`, `/cities`, `/cities/<id>/courts?type=futsal`.
 - Conferência manual: abrir uma sessão nova do Claude Code e ver as linhas `[docs]` no contexto inicial.
 
 ## Pendências
 
+- Limitação aceita: com o armazenamento do aparelho bloqueado, a cidade escolhida dura só enquanto a tela Quadras está aberta.
+- O `@tanstack/react-query` está na 5.108.8 porque o pnpm recusa versão publicada há menos de um dia, e a 5.108.9 tinha acabado de sair. Essa regra não é contornada com exceção no `pnpm-workspace.yaml`.
 - [ ] Executar as tarefas restantes da fundação pela `tlc-spec-driven`; o andamento está em `.specs/features/foundation/tasks.md`.
 - [ ] `docs:check` no CI; os atalhos `pnpm docs:*` já existem.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
@@ -121,6 +143,7 @@ Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marq
 
 ## Histórico
 
+- 2026-12-19 — App web: seis abas, escolha de cidade, lista de quadras com filtro e aviso "Em breve" (T19 a T26). `pnpm dev` sobe tudo e o build da web entrou no gate.
 - 2026-12-19 — API de cidades e quadras, com erros, log, saúde e CORS, e fronteiras da arquitetura no gate (T11 a T18).
 - 2026-12-19 — Raiz do monorepo, gate, contratos, Postgres local, migrações e dados de exemplo (T1 a T10).
 - 2026-12-19 — Design aprovado e tarefas escritas, com um check para cada critério da spec.

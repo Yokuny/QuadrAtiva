@@ -11,7 +11,7 @@ export function FloorHeader({ children }: { children: ReactNode }) {
         fill="none"
         strokeWidth="3"
         aria-hidden="true"
-        className="absolute top-0 right-0 h-full min-h-44 opacity-45"
+        className="absolute top-0 right-0 h-full min-h-44 opacity-35"
       >
         <path d="M250 -10V190M322 90a72 72 0 0 1-144 0 72 72 0 0 1 144 0" stroke="#ffffff" />
         <path d="M320 12H196V168H320" className="stroke-line-yellow" />

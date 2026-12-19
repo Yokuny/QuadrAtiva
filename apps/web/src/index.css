@@ -18,6 +18,14 @@
 
   --animate-rise: rise 180ms ease-out;
 
+  --animate-sheet: sheet 220ms ease-out;
+
+  @keyframes sheet {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
   @keyframes rise {
     from {
       opacity: 0;
@@ -29,6 +37,11 @@
 @layer base {
   html {
     color-scheme: light;
+  }
+
+  /* The page stays still behind an open sheet. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {

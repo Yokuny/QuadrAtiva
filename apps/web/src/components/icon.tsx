@@ -26,6 +26,17 @@ const PATHS = {
       <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
     </>
   ),
+  pin: (
+    <>
+      <path d="M12 21.5c4.5-4.6 7-8.2 7-11.5a7 7 0 0 0-14 0c0 3.3 2.5 6.900 7 11.5z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </>
+  ),
+  chevron: <path d="M6 9.5l6 6 6-6" />,
+  suggestion: <path d="M4 5h16v11h-8l-5 4.5V16H4zM8 9h8M8 12h5" />,
+  bell: <path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 21h4" />,
+  map: <path d="M9 4.5L3 7v13l6-2.5 6 2.5 6-2.5v-13L15 7zM9 4.5v13M15 7v13" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   search: (

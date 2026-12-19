@@ -23,7 +23,7 @@
     {
       "slug": "foundation",
       "feature": "Fundação do Bora Jogar",
-      "descricao": "Base do projeto; hoje a documentação, o monorepo com gate, o banco e a API de cidades e quadras. Faltam app web e CI",
+      "descricao": "Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida. Faltam e2e, CI e README",
       "data": "2026-12-19",
       "status": "em-andamento",
       "areas": [

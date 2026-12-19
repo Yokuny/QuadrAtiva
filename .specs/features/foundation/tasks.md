@@ -580,9 +580,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Troca rápida de cidade mostra só a última
-- [ ] Controles sem função avisam "Em breve"
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Troca rápida de cidade mostra só a última
+- [x] Controles sem função avisam "Em breve"
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
