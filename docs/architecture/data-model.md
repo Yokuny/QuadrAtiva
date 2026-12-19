@@ -15,7 +15,7 @@
 - Estados são `ENUM` do Postgres. Transições válidas ficam no service do módulo dono, e o banco garante as invariantes que não dependem de fluxo (`CHECK`, `UNIQUE` parcial, `EXCLUDE`).
 - Usuário nunca é apagado: é anonimizado (`users.anonymized_at`), porque há lançamentos financeiros ligados a ele. Por isso as FKs para tabelas com dinheiro ou histórico são `ON DELETE RESTRICT`. `CASCADE` só aparece em filhos puros (fotos, habilidades, tokens de push, candidaturas).
 - Extensões: `postgis`, `btree_gist` (exclusão de reservas), `citext` (e-mail), `pgcrypto` (só se o Postgres for anterior ao 13, para ter `gen_random_uuid()`).
-- O ORM ou query builder (Drizzle, Kysely ou SQL puro) não está decidido. Os tipos aqui são SQL.
+- O acesso ao banco usa Kysely, com migrações em SQL (AD-009). Os tipos aqui são SQL.
 
 ## 1. Glossário
 

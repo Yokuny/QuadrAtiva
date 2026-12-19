@@ -883,7 +883,7 @@ Proof: run integration | ✓ FND-08.4 quadra não publicada fica fora da lista e
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** batch 1 (fases 1 e 2, T1 a T10) sobre o commit de aprovação das tarefas
+**Dispatched:** batch 1 (T1 a T10) sobre `814032f`, returned em `4492806`; batch 2 (fase 3, T11 a T18) sobre o commit do AD-010
 **Walked:** none
 
 ---

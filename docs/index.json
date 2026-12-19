@@ -42,7 +42,8 @@
         "AD-005",
         "AD-006",
         "AD-008",
-        "AD-009"
+        "AD-009",
+        "AD-010"
       ],
       "spec": [
         ".specs/features/foundation"
@@ -142,6 +143,12 @@
     {
       "id": "AD-009",
       "decisao": "O acesso ao Postgres é feito com Kysely. As migrações são escritas à mão em SQL e aplicadas pelo `Migrator` do Kysely; os tipos das tabelas",
+      "data": "2026-12-19",
+      "status": "active"
+    },
+    {
+      "id": "AD-010",
+      "decisao": "O Node (24.2 ou mais novo) executa os arquivos `.ts` direto, sem `tsx` nem etapa de build na API e nos pacotes. Imports relativos levam a ex",
       "data": "2026-12-19",
       "status": "active"
     }

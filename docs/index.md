@@ -40,6 +40,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions).
 
+- **AD-010** (2026-12-19, active) — O Node (24.2 ou mais novo) executa os arquivos `.ts` direto, sem `tsx` nem etapa de build na API e nos pacotes. Imports relativos levam a ex
 - **AD-009** (2026-12-19, active) — O acesso ao Postgres é feito com Kysely. As migrações são escritas à mão em SQL e aplicadas pelo `Migrator` do Kysely; os tipos das tabelas
 - **AD-008** (2026-12-06, active) — Há dois checklists, com papéis separados. O `## Handoff` da `tlc-spec-driven` (`tasks.md` e este arquivo) diz onde retomar uma funcionalidad
 - **AD-007** (2026-11-24, active) — Gateway de pagamento é o Asaas. Cada recebedor (quadra, árbitro, jogador de aluguel) é uma subconta Asaas em nome próprio; cada cobrança usa

@@ -74,4 +74,12 @@
 - **Date**: 2026-12-19
 - **Status**: active
 
+### AD-010
+- **Decision**: O Node (24.2 ou mais novo) executa os arquivos `.ts` direto, sem `tsx` nem etapa de build na API e nos pacotes. Imports relativos levam a extensão `.ts` (ou `.tsx` no app web), e só vale a sintaxe de TypeScript que some ao remover os tipos: sem `enum`, sem `namespace` de valor e sem propriedade declarada no parâmetro do construtor.
+- **Reason**: Uma ferramenta a menos e o mesmo arquivo no desenvolvimento, no teste e na execução. O `tsconfig.base.json` recusa a sintaxe proibida.
+- **Trade-off**: Diverge da skill `monorepo-architecture` de referência, que usa `tsx` e imports com `.js`. Bibliotecas que dependem de `enum` ou decorators não servem.
+- **Scope**: Todos os workspaces; o app web continua com build do Vite.
+- **Date**: 2026-12-19
+- **Status**: active
+
 ## Handoff
