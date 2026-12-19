@@ -367,9 +367,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Cidade inexistente gera `city_not_found`
-- [ ] Piloto primeiro, demais em ordem alfabética
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Cidade inexistente gera `city_not_found`
+- [x] Piloto primeiro, demais em ordem alfabética
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full

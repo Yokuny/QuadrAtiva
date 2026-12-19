@@ -40,11 +40,14 @@ const administer = async (url: string, statements: (quotedName: string) => strin
   }
 };
 
-/** Drops the database if it exists and creates it empty. */
+/**
+ * Drops the database if it exists and creates it empty. It sorts by byte, unlike the development one, so a query that
+ * forgets its collation puts "Óculos" after "Zé" and fails its test.
+ */
 export const recreateDatabase = (url: string): Promise<void> =>
   administer(url, (name) => [
     `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`,
-    `CREATE DATABASE ${name} TEMPLATE template0`,
+    `CREATE DATABASE ${name} TEMPLATE template0 LC_COLLATE 'C'`,
   ]);
 
 /** An empty database of its own, for what cannot share the test one. Whoever creates it calls `drop()`. */
