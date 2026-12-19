@@ -42,8 +42,9 @@ const isClientError = (error: unknown): boolean => {
 };
 
 export const registerErrorHandling = (app: FastifyInstance): void => {
-  // In a hook, not in the not-found handler: that one runs after the body is read, and a bad body would answer 400.
-  app.addHook('onRequest', async (request) => {
+  // Not in the not-found handler, which runs after the body is read: a bad body would answer 400. Nor in onRequest,
+  // which would leave the CORS headers out.
+  app.addHook('preParsing', async (request) => {
     if (request.is404) throw new ApiError('route_not_found');
   });
 

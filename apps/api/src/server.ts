@@ -4,7 +4,7 @@ import { parseEnv } from './config/env.ts';
 
 const env = parseEnv(process.env);
 const db = createDb(env.DATABASE_URL);
-const app = buildApp({ db });
+const app = buildApp({ db, corsOrigins: env.CORS_ORIGINS });
 app.addHook('onClose', () => db.destroy());
 
 // Answers what is in progress, closes the database and lets the process end. A second signal ends it at once.

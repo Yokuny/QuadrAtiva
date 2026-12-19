@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@fastify/cors": "11.4.3",
     "@fastify/type-provider-zod": "1.0.4",
     "@quadrativa/contracts": "workspace:*",
     "@quadrativa/db": "workspace:*",

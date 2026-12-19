@@ -347,9 +347,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] 200 com banco, 503 sem banco
-- [ ] Origem não configurada não recebe autorização
-- [ ] Gate passa: `pnpm vitest run`
+- [x] 200 com banco, 503 sem banco
+- [x] Origem não configurada não recebe autorização
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
