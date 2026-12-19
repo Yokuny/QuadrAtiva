@@ -83,3 +83,27 @@ test('FND-03.9 HTTP malformado também segue o formato do contrato', async () =>
   expect(head).toMatch(/^HTTP\/1\.1 400 /);
   expect(errorBodySchema.parse(JSON.parse(body))).toEqual({ error: { code: 'invalid_request' } });
 });
+
+test.each<[string, string, number, object]>([
+  ['sem Host', 'GET /test/items/123 HTTP/1.1\r\nConnection: close\r\n\r\n', 400, { code: 'invalid_request' }],
+  [
+    'com Expect desconhecido',
+    'GET /nao-existe HTTP/1.1\r\nHost: localhost\r\nExpect: foo\r\nConnection: close\r\n\r\n',
+    404,
+    { code: 'route_not_found' },
+  ],
+])('FND-03.9 o que o Node recusaria sozinho também segue o formato (%s)', async (_name, request, status, error) => {
+  await app.listen({ port: 0, host: '127.0.0.1' });
+  const socket = net.connect((app.server.address() as AddressInfo).port, '127.0.0.1');
+  let answer = '';
+  socket.on('data', (chunk) => {
+    answer += chunk;
+  });
+  socket.write(request);
+  await once(socket, 'close');
+
+  const [head, body] = answer.split('\r\n\r\n') as [string, string];
+  expect(head).toContain(`HTTP/1.1 ${status} `);
+  expect(head).toMatch(/x-request-id: \S+/i);
+  expect(errorBodySchema.parse(JSON.parse(body))).toEqual({ error });
+});

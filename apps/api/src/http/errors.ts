@@ -46,7 +46,11 @@ export const registerErrorHandling = (app: FastifyInstance): void => {
   // which would leave the CORS headers out.
   app.addHook('preParsing', async (request) => {
     if (request.is404) throw new ApiError('route_not_found');
+    if (request.raw.httpVersion === '1.1' && request.headers.host === undefined) throw new ApiError('invalid_request');
   });
+
+  // Node would answer 417 with no body to an unknown `Expect`. HTTP allows ignoring it, so the request goes on.
+  app.server.on('checkExpectation', (request, response) => app.server.emit('request', request, response));
 
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof ApiError) return sendError(reply, error.code);

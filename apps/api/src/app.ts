@@ -23,6 +23,8 @@ export type AppOptions = {
 export const buildApp = ({ db, corsOrigins, logStream }: AppOptions): FastifyInstance => {
   const app = fastify({
     ...requestLogOptions(logStream),
+    // Node would refuse a request without Host by itself, with no body. `registerErrorHandling` refuses it.
+    http: { requireHostHeader: false },
     // Longer than any URL Node accepts, so the route schema is what refuses a long id, and names the field.
     routerOptions: { maxParamLength: 16_384 },
     // A URL that cannot be decoded: Fastify skips the hooks and the error handler.
