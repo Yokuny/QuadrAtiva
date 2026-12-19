@@ -239,14 +239,14 @@ O projeto tem produto, decisões e modelo de dados, mas nenhum código. Sem uma 
 
 | Requirement ID | Story | Phase | Status |
 | --- | --- | --- | --- |
-| FND-01 | P1: Escolher a cidade | Execute | Implementing |
-| FND-02 | P1: Ver as quadras da cidade | Execute | Implementing |
-| FND-03 | P1: API de cidades e quadras | Execute | Implementing |
-| FND-04 | P1: Banco versionado | Execute | Implementing |
-| FND-05 | P1: Monorepo, gate e CI | Execute | Implementing |
-| FND-06 | P2: Navegação completa com aviso "Em breve" | Execute | Implementing |
-| FND-07 | P2: Arquitetura documentada para agentes | Execute | Implementing |
-| FND-08 | Edge Cases | Execute | Implementing |
+| FND-01 | P1: Escolher a cidade | Execute | Verified |
+| FND-02 | P1: Ver as quadras da cidade | Execute | Verified |
+| FND-03 | P1: API de cidades e quadras | Execute | Verified |
+| FND-04 | P1: Banco versionado | Execute | Verified |
+| FND-05 | P1: Monorepo, gate e CI | Execute | Verified |
+| FND-06 | P2: Navegação completa com aviso "Em breve" | Execute | Verified |
+| FND-07 | P2: Arquitetura documentada para agentes | Execute | Verified |
+| FND-08 | Edge Cases | Execute | Verified |
 
 **Coverage:** 8 total, 8 mapped to tasks, 0 unmapped.
 
@@ -264,7 +264,7 @@ O projeto tem produto, decisões e modelo de dados, mas nenhum código. Sem uma 
 
 ## Success Criteria
 
-- [ ] O app mostra as quadras certas nas 3 cidades com quadras e o aviso certo nas outras 7.
-- [ ] O gate passa na máquina local e no CI sobre o mesmo commit.
-- [ ] Cada regra de fronteira tem um teste que falha quando ela é violada.
-- [ ] Um clone novo chega ao app com dados de exemplo em até 5 comandos.
+- [x] O app mostra as quadras certas nas 3 cidades com quadras e o aviso certo nas outras 7.
+- [x] O gate passa na máquina local e no CI sobre o mesmo commit.
+- [x] Cada regra de fronteira tem um teste que falha quando ela é violada.
+- [x] Um clone novo chega ao app com dados de exemplo em até 5 comandos.

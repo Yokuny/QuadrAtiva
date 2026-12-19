@@ -38,7 +38,7 @@ python3 .claude/skills/tlc-spec-driven/scripts/validate_spec.py demonstracao
 
 ## Pendências
 
-- [ ] Design e tasks pela `tlc-spec-driven`. Começa quando a `foundation` terminar.
+- [ ] Design e tasks pela `tlc-spec-driven`. A `foundation` terminou: é o próximo passo.
 
 Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marque nos dois.
 

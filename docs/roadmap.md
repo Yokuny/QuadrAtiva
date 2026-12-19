@@ -8,13 +8,13 @@ pendência fica no `feature.md` ou no documento indicado; aqui só a ação, que
 
 | Item | Funcionalidade | Notas |
 | --- | --- | --- |
-| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; as 30 tarefas feitas (`.specs/features/foundation/tasks.md`); falta a verificação |
+| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; as 30 tarefas feitas e verificadas em 2026-12-19 (`.specs/features/foundation/verification.md`) |
 
 ## Depois
 
 | Item | Notas |
 | --- | --- |
-| Demonstração com dados mock: seis abas preenchidas e ações simuladas | `demonstracao`, logo depois da `foundation`. Spec aprovada em 2026-12-19; o design começa depois da `foundation` |
+| Demonstração com dados mock: seis abas preenchidas e ações simuladas | `demonstracao`, logo depois da `foundation`. Spec aprovada em 2026-12-19; o design é o próximo passo |
 | Login e usuários | Depois da `demonstracao`. A spec decide o método de entrada, que nem o briefing nem o modelo de dados definem |
 | Apps Android e iOS com Capacitor | AD-003; fora da `foundation` por escolha do usuário. Exige Xcode, Android SDK e Java, ou compilação no CI |
 | Publicação em ambiente de teste | Fora da `foundation` por escolha do usuário. Depende do fornecedor do Postgres |
@@ -58,10 +58,11 @@ Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o
 
 Complemento que o agente pode fazer depois, sem depender de decisão.
 
-- [ ] Verificação independente da fundação pela `tlc-spec-driven` — `foundation`
+- [ ] Escrever o design e as tarefas da demonstração pela `tlc-spec-driven` — `demonstracao`
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Verificação independente da fundação, com 7 achados corrigidos — `foundation`
 - [x] 2026-12-19 — `docs:check` no CI, dentro do gate — `foundation`
 - [x] 2026-12-19 — Skill de arquitetura do projeto, e o gate com as regras de fronteira no CI (AD-002) — `foundation`
 - [x] 2026-12-19 — README com o passo a passo do clone ao app, provado em um clone novo — `foundation`

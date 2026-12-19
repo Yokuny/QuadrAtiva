@@ -9,7 +9,7 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/foundation/design.md`
-**Status**: In Progress
+**Status**: Done
 **Approved**: 2026-12-19 - user: "Aprovo, com agentes"
 **Build**: `pnpm typecheck`; `pnpm lint`; `pnpm docs:check`; `pnpm build`
 **Run unit**: `pnpm vitest run --project unit --reporter=verbose`

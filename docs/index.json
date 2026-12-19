@@ -25,7 +25,7 @@
       "feature": "Fundação do Bora Jogar",
       "descricao": "Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida",
       "data": "2026-12-19",
-      "status": "em-andamento",
+      "status": "concluido",
       "areas": [
         "harness",
         "docs",

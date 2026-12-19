@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 8,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "weak_test::assert the real configured list of gate steps not only the runner with made up steps",
+      "text": "Assert the real configured list of gate steps, not only the runner with made-up steps",
+      "signal": "weak_test",
+      "scope": "harness",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C46 scripts/check.unit.test.ts (harness)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::test a failed refetch over cached data not only the first load",
+      "text": "Test a failed refetch over cached data, not only the first load",
+      "signal": "ac_gap",
+      "scope": "apps/web",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C19 apps/web/src/routes/quadras.tsx (apps/web)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-003",
+      "key": "ac_gap::guard environment restricted commands with an allow list of environments not a check for production",
+      "text": "Guard environment-restricted commands with an allow-list of environments, not a check for production",
+      "signal": "ac_gap",
+      "scope": "packages/db",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C43 packages/db/src/seed.ts (packages/db)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-004",
+      "key": "weak_test::cover every non default client option that a criterion depends on with a test that fails without it",
+      "text": "Cover every non-default client option that a criterion depends on with a test that fails without it",
+      "signal": "weak_test",
+      "scope": "apps/web",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "apps/web/src/query/query-client.ts (apps/web)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-005",
+      "key": "weak_test::assert which element holds a visual state not that two elements differ",
+      "text": "Assert which element holds a visual state, not that two elements differ",
+      "signal": "weak_test",
+      "scope": "apps/web",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C59 apps/web/src/routes/-navigation.unit.test.tsx (apps/web)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-006",
+      "key": "ac_gap::do not derive a message from a cached aggregate when a fresh answer can contradict it",
+      "text": "Do not derive a message from a cached aggregate when a fresh answer can contradict it",
+      "signal": "ac_gap",
+      "scope": "apps/web",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C17 apps/web/src/routes/quadras.tsx (apps/web)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    },
+    {
+      "id": "L-007",
+      "key": "ac_gap::test the error format over a raw socket for requests the platform refuses before the framework",
+      "text": "Test the error format over a raw socket for requests the platform refuses before the framework",
+      "signal": "ac_gap",
+      "scope": "apps/api",
+      "status": "candidate",
+      "features": [
+        "foundation"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "C31 apps/api/src/http/errors.ts (apps/api)"
+      ],
+      "created": "2026-12-19T05:33:59Z",
+      "last_seen": "2026-12-19T05:33:59Z"
+    }
+  ]
+}

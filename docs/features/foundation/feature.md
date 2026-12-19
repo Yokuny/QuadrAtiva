@@ -3,7 +3,7 @@ feature: Fundação do Bora Jogar
 slug: foundation
 descricao: Base do projeto, com monorepo e gate, banco, API e app web que lista as quadras da cidade escolhida
 data: 2026-12-19
-status: em-andamento
+status: concluido
 areas: [harness, docs, infra, tests, apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009, AD-010]
 spec: [.specs/features/foundation]
@@ -11,7 +11,7 @@ spec: [.specs/features/foundation]
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -25,7 +25,7 @@ spec: [.specs/features/foundation]
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
 - `pnpm check` verifica tipos, lint, formatação, fronteiras, índice de docs, build da web, tipos do banco, testes e o app no navegador. O CI roda o mesmo gate a cada push na `main`.
-- O Postgres local sobe por Docker, é criado por migrações com as 10 cidades e recebe 8 quadras de exemplo, que o comando recusa gravar em produção.
+- O Postgres local sobe por Docker, é criado por migrações com as 10 cidades e recebe 8 quadras de exemplo, que o comando só grava em desenvolvimento e teste.
 - `packages/contracts` define o formato das respostas e dos erros da API.
 - A API lista as cidades com a contagem de quadras publicadas (`GET /cities`) e as quadras de uma cidade, com filtro por tipo (`GET /cities/:cityId/courts?type=`). `GET /health` diz se o banco responde.
 - Todo erro da API sai no mesmo formato, sem detalhe interno. Cada requisição gera uma linha JSON no log, com o id que volta no cabeçalho `x-request-id`.
@@ -38,7 +38,7 @@ spec: [.specs/features/foundation]
 - O `README.md` leva do clone ao app com quadras em 5 comandos, e um script prova isso em um clone novo.
 - A skill `quadrativa-architecture` diz onde cada código mora e como criar módulo, tabela e tela.
 
-As 30 tarefas de `.specs/features/foundation/tasks.md` estão feitas. Falta a verificação independente.
+As 30 tarefas de `.specs/features/foundation/tasks.md` estão feitas e verificadas (`.specs/features/foundation/verification.md`).
 
 ## Por que
 
@@ -113,7 +113,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 - `packages/db/src/client.ts` — `createDb`, `pingDb` e `sql`. `bigint` chega como número; fora do limite seguro é erro.
 - `packages/db/src/generated.ts` — tipos das tabelas, gerados por `pnpm db:codegen` depois de cada migração; o gate falha se divergirem. O comando (`packages/db/scripts/codegen.ts`) migra um banco descartável, então não depende do de desenvolvimento.
 - `packages/db/src/migrate.ts` — `pnpm db:migrate`. Aplica as pendentes de `packages/db/src/migrations`, na ordem do nome e em uma transação só: se uma falha, nada fica.
-- `packages/db/src/seed.ts` — `pnpm db:seed`. Grava as 8 quadras do protótipo, sem telefone e com ids fixos; rodar de novo as restaura.
+- `packages/db/src/seed.ts` — `pnpm db:seed`. Grava as 8 quadras do protótipo, sem telefone e com ids fixos; rodar de novo as restaura. Recusa qualquer `NODE_ENV` que não seja `development` ou `test`, inclusive ausente.
 - `packages/db/src/migrations/` — uma migração por arquivo, em SQL; os testes delas ficam em `packages/db/tests/`, porque o comando carrega todo `.ts` da pasta. As 10 cidades são dado do produto e entram na migração, com o código do IBGE.
 - `packages/db/tests/databases.ts` — banco de teste: `<banco>_test`, derivado da `DATABASE_URL` e recriado e migrado a cada execução por `packages/db/tests/global-setup.ts`, e bancos descartáveis. Eles ordenam por byte (`LC_COLLATE 'C'`), para que uma consulta sem a collation em português falhe no teste.
 
@@ -141,7 +141,6 @@ pnpm dev
 
 - Limitação, por escolha do agente: com o armazenamento do aparelho bloqueado, a cidade escolhida dura só enquanto a tela Quadras está aberta.
 - O `@tanstack/react-query` está na 5.108.8 porque o pnpm recusa versão publicada há menos de um dia, e a 5.108.9 tinha acabado de sair. Essa regra não é contornada com exceção no `pnpm-workspace.yaml`.
-- [ ] Verificação independente da fundação pela `tlc-spec-driven`.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
 
@@ -149,6 +148,7 @@ Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marq
 
 ## Histórico
 
+- 2026-12-19 — Verificação independente: 7 achados corrigidos. Os principais: com a API fora, uma lista já vista dá lugar ao erro; o seed só aceita desenvolvimento e teste; o gate perde o verde se uma etapa sair da lista.
 - 2026-12-19 — Testes no navegador, CI, README com 5 comandos e skill de arquitetura (T27 a T30). `docs:check` e as fronteiras passam a rodar no CI, dentro do gate.
 - 2026-12-19 — App web: seis abas, escolha de cidade, lista de quadras com filtro e aviso "Em breve" (T19 a T26). `pnpm dev` sobe tudo e o build da web entrou no gate.
 - 2026-12-19 — API de cidades e quadras, com erros, log, saúde e CORS, e fronteiras da arquitetura no gate (T11 a T18).
