@@ -191,9 +191,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Rodar de novo não altera nada
-- [ ] Migração com erro é desfeita e o comando falha
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Rodar de novo não altera nada
+- [x] Migração com erro é desfeita e o comando falha
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full

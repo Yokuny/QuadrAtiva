@@ -62,7 +62,8 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ### `packages/db`
 
 - `packages/db/src/client.ts` — `createDb`, `pingDb` e `sql`. `bigint` chega como número; fora do limite seguro é erro.
-- `packages/db/tests/databases.ts` — banco de teste: `<banco>_test`, derivado da `DATABASE_URL` e recriado a cada execução por `packages/db/tests/global-setup.ts`, e bancos descartáveis.
+- `packages/db/src/migrate.ts` — `pnpm db:migrate`. Aplica as pendentes de `packages/db/src/migrations`, na ordem do nome e em uma transação só: se uma falha, nada fica.
+- `packages/db/tests/databases.ts` — banco de teste: `<banco>_test`, derivado da `DATABASE_URL` e recriado e migrado a cada execução por `packages/db/tests/global-setup.ts`, e bancos descartáveis.
 
 ### `docs`
 
@@ -74,6 +75,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 
 ```
 pnpm db:up
+pnpm db:migrate
 pnpm check
 ```
 
