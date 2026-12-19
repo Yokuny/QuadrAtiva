@@ -2,10 +2,29 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "demonstracao",
+      "feature": "Demonstração com dados mock",
+      "descricao": "Seis abas preenchidas com dados mock e ações simuladas no aparelho, para validar o produto; hoje só a spec",
+      "data": "2026-12-19",
+      "status": "planejado",
+      "areas": [
+        "docs"
+      ],
+      "decisoes": [
+        "AD-003",
+        "AD-005"
+      ],
+      "spec": [
+        ".specs/features/demonstracao"
+      ],
+      "planos": [],
+      "doc": "features/demonstracao/feature.md"
+    },
+    {
       "slug": "foundation",
       "feature": "Fundação do Bora Jogar",
-      "descricao": "Base do projeto; hoje só o processo de documentação (roadmap, registro vivo, índice gerado); monorepo, API e app ainda sem spec",
-      "data": "2026-12-06",
+      "descricao": "Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web",
+      "data": "2026-12-19",
       "status": "em-andamento",
       "areas": [
         "harness",
@@ -18,9 +37,12 @@
         "AD-004",
         "AD-005",
         "AD-006",
-        "AD-008"
+        "AD-008",
+        "AD-009"
       ],
-      "spec": [],
+      "spec": [
+        ".specs/features/foundation"
+      ],
       "planos": [],
       "doc": "features/foundation/feature.md"
     },
@@ -111,6 +133,12 @@
       "id": "AD-008",
       "decisao": "Há dois checklists, com papéis separados. O `## Handoff` da `tlc-spec-driven` (`tasks.md` e este arquivo) diz onde retomar uma funcionalidad",
       "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-009",
+      "decisao": "O acesso ao Postgres é feito com Kysely. As migrações são escritas à mão em SQL e aplicadas pelo `Migrator` do Kysely; os tipos das tabelas",
+      "data": "2026-12-19",
       "status": "active"
     }
   ]

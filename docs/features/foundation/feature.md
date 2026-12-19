@@ -1,16 +1,17 @@
 ---
 feature: Fundação do Bora Jogar
 slug: foundation
-descricao: Base do projeto; hoje só o processo de documentação (roadmap, registro vivo, índice gerado); monorepo, API e app ainda sem spec
-data: 2026-12-06
+descricao: Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web
+data: 2026-12-19
 status: em-andamento
 areas: [harness, docs]
-decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008]
+decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009]
+spec: [.specs/features/foundation]
 ---
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-06 · **Áreas**: `harness`, `docs`
+**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -23,7 +24,7 @@ decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-O resto da fundação (monorepo, API, app, banco, CI) ainda não tem spec nem código.
+O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, e design em `.specs/features/foundation/design.md`, à espera de aprovação. Ainda não há código.
 
 ## Por que
 
@@ -56,19 +57,21 @@ node scripts/docs/sync-docs.mjs --check
 
 ## Pendências
 
-- [ ] Spec, design e tasks da fundação pela `tlc-spec-driven` (monorepo, API Fastify modular, app React + Capacitor, Postgres, CI).
+- [ ] Aprovar o design da fundação (usuário); depois, tasks pela `tlc-spec-driven`.
 - [ ] Atalhos `pnpm docs:*` e `docs:check` no CI quando existir o `package.json` da raiz.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
-- [ ] Levantar no design as opções de ORM ou query builder, fila de jobs (`docs/architecture/data-model.md` Q23) e fornecedor do Postgres (AD-004); a escolha é do usuário.
+- O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
 - [ ] Skill de arquitetura do projeto e regras de fronteira no CI (AD-002).
 
 Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marque nos dois.
 
 ## Histórico
 
+- 2026-12-19 — Spec aprovada, Kysely escolhido (AD-009) e design escrito. Os dados mock das seis abas foram para a funcionalidade `demonstracao`.
+- 2026-12-19 — Spec da fundação escrita: cidades e quadras de ponta a ponta, só web, local e CI. Login, apps nativos e publicação ficaram fora por escolha do usuário.
 - 2026-12-06 — Processo de documentação trazido do Ethica e adaptado: sem `package.json` (comando `node`), áreas `docs` e `harness`, spec pela tlc (AD-005, AD-008).
 
 ## Referências
 
-- Origem do processo: repositório Ethica (`docs/`, `AGENTS.md`, skill `ethica-docs`).
+- Origem do processo: repositório Ethica (`docs/`, `AGENTS.md`, skill `ethica-docs`), que não está mais na máquina do projeto; a skill `monorepo-architecture` foi lida no repositório FieldDesk.
 - Decisões: `.specs/STATE.md`.

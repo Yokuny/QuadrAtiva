@@ -8,12 +8,16 @@ pendência fica no `feature.md` ou no documento indicado; aqui só a ação, que
 
 | Item | Funcionalidade | Notas |
 | --- | --- | --- |
-| Base do monorepo: harness, API Fastify modular, app React + Capacitor, Postgres e regras de fronteira no CI | `foundation` | AD-001 a AD-005; começa pelo Specify da skill `tlc-spec-driven`. O processo de documentação já está montado |
+| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design escrito, à espera de aprovação |
 
 ## Depois
 
 | Item | Notas |
 | --- | --- |
+| Demonstração com dados mock: seis abas preenchidas e ações simuladas | `demonstracao`, logo depois da `foundation`. Spec escrita, à espera de aprovação |
+| Login e usuários | Depois da `demonstracao`. A spec decide o método de entrada, que nem o briefing nem o modelo de dados definem |
+| Apps Android e iOS com Capacitor | AD-003; fora da `foundation` por escolha do usuário. Exige Xcode, Android SDK e Java, ou compilação no CI |
+| Publicação em ambiente de teste | Fora da `foundation` por escolha do usuário. Depende do fornecedor do Postgres |
 | Pagamentos com o Asaas: subcontas, split, Conta Escrow e estorno parcial | `pagamentos`, AD-007. A spec espera as perguntas Q1 a Q12 e as provas no sandbox (abaixo) |
 | Funcionalidades do app por sessão do `briefing.md` (início, quadras, contratação, jogos, check-in, ranking, perfil, notificações) | Cada uma ganha slug e spec quando começar; tabelas e estados já estudados em `modelo-de-dados` |
 
@@ -28,8 +32,10 @@ Decisão de produto ou de negócio que só o usuário toma. As perguntas, com a 
 - [ ] Responder Q1 a Q5: as cinco regras do briefing em conflito com o Asaas e o CDC (caução da arbitragem, 5% do time inocente, 30% do W.O., percentuais de retenção, liberação no cartão); as duas saídas de cada uma estão em `docs/architecture/data-model.md` §8 — `pagamentos`
 - [ ] Responder Q6 a Q12: quando o horário trava, antecedência máxima do jogo, desafio pago que ninguém aceita, subconta por documento, CPF do pagador, `apiKey` da subconta e parcelamento no lançamento — `pagamentos`
 - [ ] Responder Q13 a Q22: devedor da pendência, quem avalia quadra, árbitro e jogador, vaga e "Quero jogar", passe livre, raio do check-in, termos do glossário com †, membros do time, grade de 30 min, retenção de dados e antecipação do cartão — `modelo-de-dados`
-- [ ] Escolher o fornecedor do Postgres gerenciado (AD-004 deixa em aberto); as opções são levantadas no design — `foundation`
-- [ ] Escolher, entre as opções do design, o ORM ou query builder (Drizzle, Kysely ou SQL puro) e a fila de jobs (`pg-boss` ou tabela própria, Q23) — `foundation`
+- [ ] Aprovar ou corrigir o design em `.specs/features/foundation/design.md` — `foundation`
+- [ ] Aprovar ou corrigir a spec em `.specs/features/demonstracao/spec.md`, inclusive os itens com `n` — `demonstracao`
+- [ ] Escolher o fornecedor do Postgres gerenciado (AD-004 deixa em aberto), quando a publicação começar — `foundation`
+- [ ] Escolher a fila de jobs (`pg-boss` ou tabela própria, Q23), na primeira funcionalidade com prazo — `foundation`
 
 ### Validar e contratar — você
 
@@ -54,9 +60,11 @@ Os seis itens estão em `docs/architecture/data-model.md` §7.3. O primeiro é o
 Complemento que o agente pode fazer depois, sem depender de decisão.
 
 - [ ] Atalhos `pnpm docs:sync`, `docs:check` e `docs:context` e o `docs:check` no CI, quando o `package.json` da raiz existir (hoje o comando é `node scripts/docs/sync-docs.mjs`) — `foundation`
-- [ ] Abrir a spec da fundação pela `tlc-spec-driven` e levantar no design as opções de ORM, fila de jobs e fornecedor do Postgres — `foundation`
 - [ ] Skill de arquitetura do projeto e regras de fronteira automáticas no CI (AD-002) — `foundation`
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Acesso ao banco escolhido: Kysely (AD-009) — `foundation`
+- [x] 2026-12-19 — Spec da fundação aprovada — `foundation`
+- [x] 2026-12-19 — Spec da fundação aberta pela `tlc-spec-driven` — `foundation`
 - [x] 2026-12-06 — Processo de documentação trazido do Ethica: `docs/roadmap.md`, registro vivo por funcionalidade, índice gerado com hook de início de sessão, `AGENTS.md` e skill `quadrativa-docs` (AD-005, AD-008) — `foundation`

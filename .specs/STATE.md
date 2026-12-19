@@ -66,4 +66,12 @@
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-009
+- **Decision**: O acesso ao Postgres é feito com **Kysely**. As migrações são escritas à mão em SQL e aplicadas pelo `Migrator` do Kysely; os tipos das tabelas são gerados a partir do banco. Só `packages/db` importa `kysely` e `pg`.
+- **Reason**: O modelo depende de recursos próprios do Postgres (PostGIS, restrição de exclusão contra reservas sobrepostas), que pedem SQL direto. As consultas continuam com tipos verificados. Opções apresentadas: Kysely, Drizzle e SQL puro. User: "Kysely (Recomendado)".
+- **Trade-off**: Toda migração é escrita à mão, sem geração automática como no Drizzle, e os tipos precisam ser gerados de novo a cada migração.
+- **Scope**: `packages/db` e os repositories de `apps/api`.
+- **Date**: 2026-12-19
+- **Status**: active
+
 ## Handoff

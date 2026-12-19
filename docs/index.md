@@ -9,7 +9,8 @@ O que ficou para trás, com o dono de cada ação: [`docs/roadmap.md`](roadmap.m
 
 ## Em andamento
 
-- [`foundation`](features/foundation/feature.md) — **em-andamento** — Base do projeto; hoje só o processo de documentação (roadmap, registro vivo, índice gerado); monorepo, API e app ainda sem spec
+- [`demonstracao`](features/demonstracao/feature.md) — **planejado** — Seis abas preenchidas com dados mock e ações simuladas no aparelho, para validar o produto; hoje só a spec
+- [`foundation`](features/foundation/feature.md) — **em-andamento** — Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web
 - [`modelo-de-dados`](features/modelo-de-dados/feature.md) — **parcial** — Estudo do banco PostgreSQL + PostGIS do Bora Jogar com glossário, tabelas, máquinas de estado, mapeamento do Asaas e diagramas
 - [`pagamentos`](features/pagamentos/feature.md) — **planejado** — Cobrança com split para subcontas, retenção na Conta Escrow e estorno parcial no Asaas; hoje só a pesquisa e a escolha do gateway
 
@@ -17,23 +18,25 @@ O que ficou para trás, com o dono de cada ação: [`docs/roadmap.md`](roadmap.m
 
 _Nenhum._
 
-## Features (3)
+## Features (4)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje só o processo de documentação (roadmap, registro vivo, índice gerado); monorepo, API e app ainda sem spec | em-andamento | 2026-12-06 | `harness` `docs` | — | — |
+| [Demonstração com dados mock](features/demonstracao/feature.md) | Seis abas preenchidas com dados mock e ações simuladas no aparelho, para validar o produto; hoje só a spec | planejado | 2026-12-19 | `docs` | [spec](../.specs/features/demonstracao) | — |
+| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web | em-andamento | 2026-12-19 | `harness` `docs` | [spec](../.specs/features/foundation) | — |
 | [Modelo de dados](features/modelo-de-dados/feature.md) | Estudo do banco PostgreSQL + PostGIS do Bora Jogar com glossário, tabelas, máquinas de estado, mapeamento do Asaas e diagramas | parcial | 2026-12-06 | `docs` | [spec](../.specs/features/modelo-de-dados) | 1 |
 | [Pagamentos com o Asaas](features/pagamentos/feature.md) | Cobrança com split para subcontas, retenção na Conta Escrow e estorno parcial no Asaas; hoje só a pesquisa e a escolha do gateway | planejado | 2026-12-06 | `docs` | — | — |
 
 ## Por área
 
-- **`docs`** — [foundation](features/foundation/feature.md), [modelo-de-dados](features/modelo-de-dados/feature.md), [pagamentos](features/pagamentos/feature.md)
+- **`docs`** — [demonstracao](features/demonstracao/feature.md), [foundation](features/foundation/feature.md), [modelo-de-dados](features/modelo-de-dados/feature.md), [pagamentos](features/pagamentos/feature.md)
 - **`harness`** — [foundation](features/foundation/feature.md)
 
 ## Decisões recentes
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions).
 
+- **AD-009** (2026-12-19, active) — O acesso ao Postgres é feito com Kysely. As migrações são escritas à mão em SQL e aplicadas pelo `Migrator` do Kysely; os tipos das tabelas
 - **AD-008** (2026-12-06, active) — Há dois checklists, com papéis separados. O `## Handoff` da `tlc-spec-driven` (`tasks.md` e este arquivo) diz onde retomar uma funcionalidad
 - **AD-007** (2026-11-24, active) — Gateway de pagamento é o Asaas. Cada recebedor (quadra, árbitro, jogador de aluguel) é uma subconta Asaas em nome próprio; cada cobrança usa
 - **AD-006** (2026-11-24, active) — Trabalho direto na `main`, sem branch nem Pull Request. Depois do gate verde, o agente commita e faz `git push origin main` sem perguntar. C
