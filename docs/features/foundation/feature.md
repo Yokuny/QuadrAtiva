@@ -4,14 +4,14 @@ slug: foundation
 descricao: Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web
 data: 2026-12-19
 status: em-andamento
-areas: [harness, docs, infra, tests]
+areas: [harness, docs, infra, tests, packages/contracts]
 decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009]
 spec: [.specs/features/foundation]
 ---
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`
+**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `packages/contracts`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -52,6 +52,10 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ### `tests`
 
 - `vitest.config.ts` — projetos `unit`, `structural` e `integration`, separados pelo sufixo do arquivo de teste.
+
+### `packages/contracts`
+
+- `packages/contracts/src/index.ts` — schemas Zod e tipos que a API e o app dividem: cidade, quadra, tipo, corpo de sucesso (`{ data }`) e corpo de erro (`{ error: { code, field? } }`).
 
 ### `docs`
 

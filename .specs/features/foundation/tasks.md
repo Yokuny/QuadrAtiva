@@ -131,9 +131,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Schemas do design exportados com os tipos
-- [ ] Preço fracionado e código de erro desconhecido são recusados
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Schemas do design exportados com os tipos
+- [x] Preço fracionado e código de erro desconhecido são recusados
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick

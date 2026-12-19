@@ -23,7 +23,7 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Demonstração com dados mock](features/demonstracao/feature.md) | Seis abas preenchidas com dados mock e ações simuladas no aparelho, para validar o produto; hoje só a spec | planejado | 2026-12-19 | `docs` | [spec](../.specs/features/demonstracao) | — |
-| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web | em-andamento | 2026-12-19 | `harness` `docs` `infra` `tests` | [spec](../.specs/features/foundation) | — |
+| [Fundação do Bora Jogar](features/foundation/feature.md) | Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web | em-andamento | 2026-12-19 | `harness` `docs` `infra` `tests` `packages/contracts` | [spec](../.specs/features/foundation) | — |
 | [Modelo de dados](features/modelo-de-dados/feature.md) | Estudo do banco PostgreSQL + PostGIS do Bora Jogar com glossário, tabelas, máquinas de estado, mapeamento do Asaas e diagramas | parcial | 2026-12-06 | `docs` | [spec](../.specs/features/modelo-de-dados) | 1 |
 | [Pagamentos com o Asaas](features/pagamentos/feature.md) | Cobrança com split para subcontas, retenção na Conta Escrow e estorno parcial no Asaas; hoje só a pesquisa e a escolha do gateway | planejado | 2026-12-06 | `docs` | — | — |
 
@@ -32,6 +32,7 @@ _Nenhum._
 - **`docs`** — [demonstracao](features/demonstracao/feature.md), [foundation](features/foundation/feature.md), [modelo-de-dados](features/modelo-de-dados/feature.md), [pagamentos](features/pagamentos/feature.md)
 - **`harness`** — [foundation](features/foundation/feature.md)
 - **`infra`** — [foundation](features/foundation/feature.md)
+- **`packages/contracts`** — [foundation](features/foundation/feature.md)
 - **`tests`** — [foundation](features/foundation/feature.md)
 
 ## Decisões recentes

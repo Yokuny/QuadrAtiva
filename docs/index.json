@@ -30,7 +30,8 @@
         "harness",
         "docs",
         "infra",
-        "tests"
+        "tests",
+        "packages/contracts"
       ],
       "decisoes": [
         "AD-001",
