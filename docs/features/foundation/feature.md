@@ -4,14 +4,14 @@ slug: foundation
 descricao: Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web
 data: 2026-12-19
 status: em-andamento
-areas: [harness, docs, infra, tests, packages/contracts]
+areas: [harness, docs, infra, tests, packages/contracts, packages/db]
 decisoes: [AD-001, AD-002, AD-003, AD-004, AD-005, AD-006, AD-008, AD-009]
 spec: [.specs/features/foundation]
 ---
 
 # Fundação do Bora Jogar
 
-**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `packages/contracts`
+**Status**: em-andamento · **Atualizado**: 2026-12-19 · **Áreas**: `harness`, `docs`, `infra`, `tests`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Correlação com o git:
 > `git log --oneline -i --grep='foundation'`.
@@ -58,6 +58,11 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ### `packages/contracts`
 
 - `packages/contracts/src/index.ts` — schemas Zod e tipos que a API e o app dividem: cidade, quadra, tipo, corpo de sucesso (`{ data }`) e corpo de erro (`{ error: { code, field? } }`).
+
+### `packages/db`
+
+- `packages/db/src/client.ts` — `createDb`, `pingDb` e `sql`. `bigint` chega como número; fora do limite seguro é erro.
+- `packages/db/tests/databases.ts` — banco de teste: `<banco>_test`, derivado da `DATABASE_URL` e recriado a cada execução por `packages/db/tests/global-setup.ts`, e bancos descartáveis.
 
 ### `docs`
 

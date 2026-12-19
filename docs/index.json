@@ -31,7 +31,8 @@
         "docs",
         "infra",
         "tests",
-        "packages/contracts"
+        "packages/contracts",
+        "packages/db"
       ],
       "decisoes": [
         "AD-001",

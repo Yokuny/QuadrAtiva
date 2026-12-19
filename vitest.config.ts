@@ -16,6 +16,7 @@ export default defineConfig({
         test: {
           name: 'integration',
           include: ['packages/db/**/*.int.test.ts', 'apps/api/**/*.int.test.ts'],
+          globalSetup: ['packages/db/tests/global-setup.ts'],
           // Files share one test database, so they run one at a time, after the projects that need no database.
           fileParallelism: false,
           sequence: { groupOrder: 1 },

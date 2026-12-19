@@ -171,9 +171,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] `pingDb` passa com o banco no ar e falha com URL errada
-- [ ] Testes usam um banco separado do de desenvolvimento
-- [ ] Gate passa: `pnpm vitest run`
+- [x] `pingDb` passa com o banco no ar e falha com URL errada
+- [x] Testes usam um banco separado do de desenvolvimento
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
