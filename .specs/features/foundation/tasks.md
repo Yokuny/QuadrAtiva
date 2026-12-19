@@ -484,8 +484,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Falha, limite de tempo e resposta fora do contrato viram erro
-- [ ] Gate passa: `pnpm vitest run --project unit --project structural`
+- [x] Falha, limite de tempo e resposta fora do contrato viram erro
+- [x] Gate passa: `pnpm vitest run --project unit --project structural`
 
 **Tests**: unit
 **Gate**: quick
