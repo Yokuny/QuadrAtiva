@@ -211,8 +211,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] 10 cidades, uma só marcada como piloto
-- [ ] Gate passa: `pnpm vitest run`
+- [x] 10 cidades, uma só marcada como piloto
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
