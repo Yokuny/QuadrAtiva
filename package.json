@@ -8,6 +8,7 @@
     "node": ">=24.2"
   },
   "scripts": {
+    "bootstrap": "(test -f .env || cp .env.example .env) && pnpm db:up && pnpm db:migrate && pnpm db:seed",
     "check": "node scripts/check.mjs",
     "build": "pnpm --filter @quadrativa/web run build",
     "typecheck": "pnpm -r --include-workspace-root --no-sort exec tsc --noEmit",

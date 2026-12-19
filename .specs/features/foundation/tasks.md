@@ -620,7 +620,7 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Execução verde no GitHub para o commit
+- [x] Execução verde no GitHub para o commit
 - [x] Gate passa: `pnpm check`
 
 **Tests**: none
@@ -639,8 +639,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] `tests/setup/readme-clone.sh` executa os comandos do README e encontra o app com quadras
-- [ ] Gate passa: `pnpm check`
+- [x] `tests/setup/readme-clone.sh` executa os comandos do README e encontra o app com quadras
+- [x] Gate passa: `pnpm check`
 
 **Tests**: e2e
 **Gate**: build
