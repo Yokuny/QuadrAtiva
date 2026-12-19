@@ -1,7 +1,8 @@
 # Fundação do Bora Jogar Design
 
 **Spec**: `.specs/features/foundation/spec.md`
-**Status**: Draft
+**Status**: Approved
+**Approved**: 2026-12-19 - user: "Aprovo os dois"
 
 ---
 

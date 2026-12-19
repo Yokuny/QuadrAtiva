@@ -23,7 +23,7 @@
     {
       "slug": "foundation",
       "feature": "Fundação do Bora Jogar",
-      "descricao": "Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web",
+      "descricao": "Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web",
       "data": "2026-12-19",
       "status": "em-andamento",
       "areas": [

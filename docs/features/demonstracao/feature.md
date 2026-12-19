@@ -18,7 +18,7 @@ spec: [.specs/features/demonstracao]
 
 ## O que foi feito
 
-- Spec escrita em `.specs/features/demonstracao/spec.md`, à espera de aprovação. Não há código.
+- Spec escrita em `.specs/features/demonstracao/spec.md`, aprovada em 2026-12-19. Não há código.
 
 ## Por que
 
@@ -38,13 +38,13 @@ python3 .claude/skills/tlc-spec-driven/scripts/validate_spec.py demonstracao
 
 ## Pendências
 
-- [ ] Aprovar a spec (usuário); depois, design e tasks. Começa quando a `foundation` terminar.
+- [ ] Design e tasks pela `tlc-spec-driven`. Começa quando a `foundation` terminar.
 
 Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marque nos dois.
 
 ## Histórico
 
-- 2026-12-19 — Spec escrita a partir do pedido do usuário.
+- 2026-12-19 — Spec escrita a partir do pedido do usuário e aprovada.
 
 ## Referências
 

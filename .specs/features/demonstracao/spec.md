@@ -1,5 +1,7 @@
 # Demonstração com dados mock Specification
 
+**Approved**: 2026-12-19 - user: "Aprovo os dois"
+
 ## Problem Statement
 
 A fundação só preenche a aba Quadras. Para validar o produto antes de construir login, reservas e pagamentos, o usuário precisa percorrer as seis abas com dados e testar os fluxos principais. Esta entrega preenche o app com dados mock e simula as ações, sem dinheiro, sem conta e sem gravar no servidor.
@@ -28,15 +30,15 @@ A fundação só preenche a aba Quadras. Para validar o produto antes de constru
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Alcance | Seis abas com ações simuladas | user: "alimente com dados mock para tudo inicialmente para irmos validando" e "Seis abas com ações simuladas" | y |
-| Entrega separada da fundação | Vem logo depois da `foundation`, com spec própria | A base pode ser verificada e usada sem esperar a simulação | n |
-| Onde a simulação roda | No aparelho, em um pacote próprio de regras puras, sem rota na API | Nada falso entra na API nem no banco; cada tela troca a simulação pelo real quando a funcionalidade chegar | n |
-| Origem de cidades e quadras | Continuam vindo da API e do banco | Já são reais na fundação | n |
-| Papéis | A pessoa age como capitã do Unidos do Bairro e, no Perfil, também como Arena Iguaçu, Carlos Mendes (árbitro) e Mateus Prestes (jogador) | Sem login, é o jeito de testar os dois lados | n |
-| Regras de dinheiro e prazo | As do `briefing.md` §3, §4, §5 e §10, inclusive as que conflitam com o Asaas | O objetivo é validar o que está escrito | n |
-| Tarifas do meio de pagamento | Pix 0,99%; cartão 3,49% mais 1,99% por parcela além da primeira, sobre o valor a pagar | Números de exemplo do protótipo | n |
-| Avaliar, informar placar e cancelar | Incluídos | Fecham o ciclo do jogo; sem eles não dá para validar acerto e ranking | n |
+| Entrega separada da fundação | Vem logo depois da `foundation`, com spec própria | A base pode ser verificada e usada sem esperar a simulação | y |
+| Onde a simulação roda | No aparelho, em um pacote próprio de regras puras, sem rota na API | Nada falso entra na API nem no banco; cada tela troca a simulação pelo real quando a funcionalidade chegar | y |
+| Origem de cidades e quadras | Continuam vindo da API e do banco | Já são reais na fundação | y |
+| Papéis | A pessoa age como capitã do Unidos do Bairro e, no Perfil, também como Arena Iguaçu, Carlos Mendes (árbitro) e Mateus Prestes (jogador) | Sem login, é o jeito de testar os dois lados | y |
+| Regras de dinheiro e prazo | As do `briefing.md` §3, §4, §5 e §10, inclusive as que conflitam com o Asaas | O objetivo é validar o que está escrito | y |
+| Tarifas do meio de pagamento | Pix 0,99%; cartão 3,49% mais 1,99% por parcela além da primeira, sobre o valor a pagar | Números de exemplo do protótipo | y |
+| Avaliar, informar placar e cancelar | Incluídos | Fecham o ciclo do jogo; sem eles não dá para validar acerto e ranking | y |
 
-**Open questions:** none. Os itens com `n` são propostas para o usuário corrigir na aprovação.
+**Open questions:** none. Os padrões propostos pelo agente foram aceitos com a aprovação da spec.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 feature: Fundação do Bora Jogar
 slug: foundation
-descricao: Base do projeto; hoje o processo de documentação, a spec e o design do monorepo, da API e do app web
+descricao: Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web
 data: 2026-12-19
 status: em-andamento
 areas: [harness, docs]
@@ -24,7 +24,7 @@ spec: [.specs/features/foundation]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, e design em `.specs/features/foundation/design.md`, à espera de aprovação. Ainda não há código.
+O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, à espera de aprovação. Ainda não há código.
 
 ## Por que
 
@@ -57,7 +57,7 @@ node scripts/docs/sync-docs.mjs --check
 
 ## Pendências
 
-- [ ] Aprovar o design da fundação (usuário); depois, tasks pela `tlc-spec-driven`.
+- [ ] Aprovar as tarefas da fundação (usuário); depois, execução pela `tlc-spec-driven`.
 - [ ] Atalhos `pnpm docs:*` e `docs:check` no CI quando existir o `package.json` da raiz.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
@@ -67,6 +67,7 @@ Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marq
 
 ## Histórico
 
+- 2026-12-19 — Design aprovado e tarefas escritas, com um check para cada critério da spec.
 - 2026-12-19 — Spec aprovada, Kysely escolhido (AD-009) e design escrito. Os dados mock das seis abas foram para a funcionalidade `demonstracao`.
 - 2026-12-19 — Spec da fundação escrita: cidades e quadras de ponta a ponta, só web, local e CI. Login, apps nativos e publicação ficaram fora por escolha do usuário.
 - 2026-12-06 — Processo de documentação trazido do Ethica e adaptado: sem `package.json` (comando `node`), áreas `docs` e `harness`, spec pela tlc (AD-005, AD-008).
