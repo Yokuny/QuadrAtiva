@@ -8,7 +8,7 @@ pendência fica no `feature.md` ou no documento indicado; aqui só a ação, que
 
 | Item | Funcionalidade | Notas |
 | --- | --- | --- |
-| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; 30 tarefas em `.specs/features/foundation/tasks.md`, à espera de aprovação |
+| Base do monorepo: API Fastify modular, app web React, Postgres, gate e CI, com a fatia de cidades e quadras | `foundation` | AD-001 a AD-005. Spec escrita em `.specs/features/foundation/spec.md`, aprovada em 2026-12-19; design aprovado; 30 tarefas em execução (`.specs/features/foundation/tasks.md`) |
 
 ## Depois
 
@@ -32,7 +32,6 @@ Decisão de produto ou de negócio que só o usuário toma. As perguntas, com a 
 - [ ] Responder Q1 a Q5: as cinco regras do briefing em conflito com o Asaas e o CDC (caução da arbitragem, 5% do time inocente, 30% do W.O., percentuais de retenção, liberação no cartão); as duas saídas de cada uma estão em `docs/architecture/data-model.md` §8 — `pagamentos`
 - [ ] Responder Q6 a Q12: quando o horário trava, antecedência máxima do jogo, desafio pago que ninguém aceita, subconta por documento, CPF do pagador, `apiKey` da subconta e parcelamento no lançamento — `pagamentos`
 - [ ] Responder Q13 a Q22: devedor da pendência, quem avalia quadra, árbitro e jogador, vaga e "Quero jogar", passe livre, raio do check-in, termos do glossário com †, membros do time, grade de 30 min, retenção de dados e antecipação do cartão — `modelo-de-dados`
-- [ ] Aprovar ou corrigir as tarefas em `.specs/features/foundation/tasks.md` — `foundation`
 - [ ] Escolher o fornecedor do Postgres gerenciado (AD-004 deixa em aberto), quando a publicação começar — `foundation`
 - [ ] Escolher a fila de jobs (`pg-boss` ou tabela própria, Q23), na primeira funcionalidade com prazo — `foundation`
 
@@ -63,6 +62,7 @@ Complemento que o agente pode fazer depois, sem depender de decisão.
 
 ## Resolvidos
 
+- [x] 2026-12-19 — Tarefas da fundação aprovadas — `foundation`
 - [x] 2026-12-19 — Design da fundação aprovado — `foundation`
 - [x] 2026-12-19 — Spec da demonstração aprovada — `demonstracao`
 - [x] 2026-12-19 — Acesso ao banco escolhido: Kysely (AD-009) — `foundation`

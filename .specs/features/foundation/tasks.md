@@ -9,7 +9,8 @@ Implement these tasks with the `tlc-spec-driven` skill: **activate it by name an
 ---
 
 **Design**: `.specs/features/foundation/design.md`
-**Status**: Draft
+**Status**: In Progress
+**Approved**: 2026-12-19 - user: "Aprovo, com agentes"
 **Build**: `node scripts/docs/sync-docs.mjs --check`
 **Run unit**: `pnpm vitest run --project unit --reporter=verbose`
 **Run structural**: `pnpm vitest run --project structural --reporter=verbose`
@@ -882,7 +883,7 @@ Proof: run integration | ✓ FND-08.4 quadra não publicada fica fora da lista e
 ## Handoff
 
 **Settled mid-build:** none
-**Dispatched:** none
+**Dispatched:** batch 1 (fases 1 e 2, T1 a T10) sobre o commit de aprovação das tarefas
 **Walked:** none
 
 ---

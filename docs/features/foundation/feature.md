@@ -24,7 +24,7 @@ spec: [.specs/features/foundation]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, à espera de aprovação. Ainda não há código.
+O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
 
 ## Por que
 
@@ -57,7 +57,7 @@ node scripts/docs/sync-docs.mjs --check
 
 ## Pendências
 
-- [ ] Aprovar as tarefas da fundação (usuário); depois, execução pela `tlc-spec-driven`.
+- [ ] Executar as 30 tarefas da fundação pela `tlc-spec-driven`.
 - [ ] Atalhos `pnpm docs:*` e `docs:check` no CI quando existir o `package.json` da raiz.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
