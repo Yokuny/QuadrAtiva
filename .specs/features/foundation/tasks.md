@@ -230,8 +230,8 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Preço zero e fechamento antes da abertura são recusados pelo banco
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Preço zero e fechamento antes da abertura são recusados pelo banco
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
