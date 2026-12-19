@@ -268,9 +268,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] Rodar duas vezes mantém 8 quadras
-- [ ] Recusa rodar em produção
-- [ ] Gate passa: `pnpm vitest run`
+- [x] Rodar duas vezes mantém 8 quadras
+- [x] Recusa rodar em produção
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full

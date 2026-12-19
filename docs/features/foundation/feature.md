@@ -1,7 +1,7 @@
 ---
 feature: Fundação do Bora Jogar
 slug: foundation
-descricao: Base do projeto; hoje o processo de documentação, a spec, o design e as tarefas do monorepo, da API e do app web
+descricao: Base do projeto; hoje a documentação, o monorepo com gate, os contratos e o banco com dados de exemplo. Faltam API, app web e CI
 data: 2026-12-19
 status: em-andamento
 areas: [harness, docs, infra, tests, packages/contracts, packages/db]
@@ -24,7 +24,11 @@ spec: [.specs/features/foundation]
 - Toda sessão do Claude Code começa com o resumo do índice (hook `SessionStart`) e grava os planos em `.specs/plans/`.
 - `AGENTS.md` descreve o protocolo (descoberta, plano, registro) para qualquer agente; `CLAUDE.md` aponta para ele.
 
-O resto da fundação (monorepo, API, app web, banco, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
+- `pnpm check` verifica tipos, lint, formatação, índice de docs, tipos do banco e testes.
+- O Postgres local sobe por Docker, é criado por migrações com as 10 cidades e recebe 8 quadras de exemplo, que o comando recusa gravar em produção.
+- `packages/contracts` define o formato das respostas e dos erros da API.
+
+O resto da fundação (API, app web, fronteiras, CI) tem spec em `.specs/features/foundation/spec.md`, aprovada, design aprovado em `.specs/features/foundation/design.md` e 30 tarefas em `.specs/features/foundation/tasks.md`, em execução.
 
 ## Por que
 
@@ -64,6 +68,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 - `packages/db/src/client.ts` — `createDb`, `pingDb` e `sql`. `bigint` chega como número; fora do limite seguro é erro.
 - `packages/db/src/generated.ts` — tipos das tabelas, gerados por `pnpm db:codegen` depois de cada migração; o gate falha se divergirem. O comando (`packages/db/scripts/codegen.ts`) migra um banco descartável, então não depende do de desenvolvimento.
 - `packages/db/src/migrate.ts` — `pnpm db:migrate`. Aplica as pendentes de `packages/db/src/migrations`, na ordem do nome e em uma transação só: se uma falha, nada fica.
+- `packages/db/src/seed.ts` — `pnpm db:seed`. Grava as 8 quadras do protótipo, sem telefone e com ids fixos; rodar de novo as restaura.
 - `packages/db/src/migrations/` — uma migração por arquivo, em SQL; os testes delas ficam em `packages/db/tests/`, porque o comando carrega todo `.ts` da pasta. As 10 cidades são dado do produto e entram na migração, com o código do IBGE.
 - `packages/db/tests/databases.ts` — banco de teste: `<banco>_test`, derivado da `DATABASE_URL` e recriado e migrado a cada execução por `packages/db/tests/global-setup.ts`, e bancos descartáveis.
 
@@ -78,6 +83,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ```
 pnpm db:up
 pnpm db:migrate
+pnpm db:seed
 pnpm check
 ```
 
@@ -85,7 +91,7 @@ pnpm check
 
 ## Pendências
 
-- [ ] Executar as 30 tarefas da fundação pela `tlc-spec-driven`.
+- [ ] Executar as tarefas restantes da fundação pela `tlc-spec-driven`; o andamento está em `.specs/features/foundation/tasks.md`.
 - [ ] `docs:check` no CI; os atalhos `pnpm docs:*` já existem.
 - Limitação aceita: `areas:` só aceita `apps/<x>` e `packages/<y>` que existam; até o monorepo existir, os registros usam `docs` e `harness`.
 - O acesso ao banco é feito com Kysely (AD-009). A spec deixa a fila de jobs (`docs/architecture/data-model.md` Q23) para a primeira funcionalidade com prazo e o fornecedor do Postgres (AD-004) para a publicação.
@@ -95,6 +101,7 @@ Pendência que pede ação também está em `docs/roadmap.md`; ao resolver, marq
 
 ## Histórico
 
+- 2026-12-19 — Raiz do monorepo, gate, contratos, Postgres local, migrações e dados de exemplo (T1 a T10).
 - 2026-12-19 — Design aprovado e tarefas escritas, com um check para cada critério da spec.
 - 2026-12-19 — Spec aprovada, Kysely escolhido (AD-009) e design escrito. Os dados mock das seis abas foram para a funcionalidade `demonstracao`.
 - 2026-12-19 — Spec da fundação escrita: cidades e quadras de ponta a ponta, só web, local e CI. Login, apps nativos e publicação ficaram fora por escolha do usuário.
