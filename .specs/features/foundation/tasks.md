@@ -151,9 +151,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] `pnpm db:up` só termina com o banco pronto
-- [ ] `.env.example` lista todas as variáveis
-- [ ] Gate passa: `pnpm check`
+- [x] `pnpm db:up` só termina com o banco pronto
+- [x] `.env.example` lista todas as variáveis
+- [x] Gate passa: `pnpm check`
 
 **Tests**: none
 **Gate**: build

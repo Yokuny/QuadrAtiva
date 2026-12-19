@@ -45,6 +45,8 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 
 - `package.json`, `pnpm-workspace.yaml` — raiz do workspace pnpm, com versões exatas e os atalhos do repositório.
 - `scripts/check.mjs` — o gate, `pnpm check`. Etapa nova é uma entrada na lista `steps`; etapas do mesmo `group` rodam em sequência e as outras ao mesmo tempo.
+- `docker-compose.yml` — Postgres 17 com PostGIS, só na máquina local; `pnpm db:up` termina com o banco pronto.
+- `.env.example` — todas as variáveis, com valores de desenvolvimento; copie para `.env`.
 - `tsconfig.base.json` — base de todo workspace. O Node 24 executa `.ts` direto, sem build nem `tsx`; por isso os imports relativos levam a extensão `.ts` e só entra sintaxe apagável (`erasableSyntaxOnly`).
 - `biome.json` — lint e formatação, só sobre código e configuração da raiz.
 - TypeScript 7.1.2 conferido com Vitest 5.1.2, Biome 2.6.11, dependency-cruiser 18.9.1, Kysely 0.29.10, kysely-codegen 0.20.0, `pg` 8.23.1 e Zod 4.6.7: nenhuma ferramenta pediu versão anterior.
@@ -66,6 +68,7 @@ O processo foi montado antes do resto da fundação porque já havia pendências
 ## Como testar
 
 ```
+pnpm db:up
 pnpm check
 ```
 
