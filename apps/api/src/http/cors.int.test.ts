@@ -17,7 +17,7 @@ const preflight = (origin: string) =>
     headers: { origin, 'access-control-request-method': 'GET' },
   });
 
-test.each(['http://localhost:9999', 'http://localhost:15173.evil.com', 'https://localhost:15173', 'null'])(
+test.each(['http://localhost:9999', 'http://localhost:15273.evil.com', 'https://localhost:15273', 'null'])(
   'FND-03.15 origem não configurada não é autorizada (%s)',
   async (origin) => {
     const response = await app.inject({ url: '/health', headers: { origin } });

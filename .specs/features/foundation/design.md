@@ -163,4 +163,4 @@ courts (id, city_id -> cities, name, court_type, surface, description, address, 
 | Sem `packages/ui` por enquanto | Componentes em `apps/web` | Só há um consumidor; o pacote nasce com o segundo |
 | Folha de escolha de cidade | Elemento `<dialog>` nativo | Foco e tecla Esc já vêm prontos |
 | Largura e rolagem | Playwright em 360, 390 e 1280 px | O ambiente de teste sem navegador não calcula layout |
-| Portas | Web 15173, API 18080, Postgres 15432 | Não colidem com outros projetos na máquina |
+| Portas | Web 15273, API 18180, Postgres 15432 | Não colidem com outros projetos na máquina |

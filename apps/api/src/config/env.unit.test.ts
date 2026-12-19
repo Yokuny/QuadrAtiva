@@ -8,8 +8,8 @@ vi.setConfig({ testTimeout: 30_000 });
 
 const valid = {
   DATABASE_URL: 'postgres://user:segredo@localhost:15432/quadrativa',
-  API_PORT: '18080',
-  CORS_ORIGINS: 'http://localhost:15173, https://app.example.com',
+  API_PORT: '18180',
+  CORS_ORIGINS: 'http://localhost:15273, https://app.example.com',
 };
 type Name = keyof typeof valid;
 const names = Object.keys(valid) as Name[];
@@ -38,8 +38,8 @@ test('FND-03.14 variável inválida encerra a partida sem mostrar o valor', () =
 test('FND-03.14 configuração válida é lida com os tipos certos', () => {
   expect(parseEnv({ ...valid, OUTRA: 'x' })).toEqual({
     DATABASE_URL: valid.DATABASE_URL,
-    API_PORT: 18080,
-    CORS_ORIGINS: ['http://localhost:15173', 'https://app.example.com'],
+    API_PORT: 18180,
+    CORS_ORIGINS: ['http://localhost:15273', 'https://app.example.com'],
   });
 });
 
@@ -53,8 +53,8 @@ test.each<[Name, string]>([
   ['API_PORT', 'porta'],
   ['CORS_ORIGINS', ''],
   ['CORS_ORIGINS', '*'],
-  ['CORS_ORIGINS', 'http://localhost:15173/'],
-  ['CORS_ORIGINS', 'http://localhost:15173,'],
+  ['CORS_ORIGINS', 'http://localhost:15273/'],
+  ['CORS_ORIGINS', 'http://localhost:15273,'],
 ])('FND-03.14 %s="%s" é recusada', (name, value) => {
   expect(() => parseEnv({ ...valid, [name]: value })).toThrow(new RegExp(`inválida: ${name}$`));
 });

@@ -22,7 +22,7 @@ test.each(['SIGTERM', 'SIGINT'] as const)('FND-03 o processo atende e encerra li
     env: {
       DATABASE_URL: process.env.DATABASE_URL as string,
       API_PORT: String(port),
-      CORS_ORIGINS: 'http://localhost:15173',
+      CORS_ORIGINS: 'http://localhost:15273',
     },
     stdio: 'ignore',
   });

@@ -106,7 +106,7 @@ pnpm check
 pnpm dev:api
 ```
 
-- A API responde em `http://localhost:18080` (`API_PORT`): `/health`, `/cities`, `/cities/<id>/courts?type=futsal`.
+- A API responde em `http://localhost:18180` (`API_PORT`): `/health`, `/cities`, `/cities/<id>/courts?type=futsal`.
 - Conferência manual: abrir uma sessão nova do Claude Code e ver as linhas `[docs]` no contexto inicial.
 
 ## Pendências

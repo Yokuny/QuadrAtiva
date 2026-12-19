@@ -17,6 +17,8 @@ export default defineConfig({
           name: 'integration',
           include: ['packages/db/**/*.int.test.ts', 'apps/api/**/*.int.test.ts'],
           globalSetup: ['packages/db/tests/global-setup.ts'],
+          // Many of them start a process, which takes seconds on a busy machine.
+          testTimeout: 30_000,
           // Files share one test database, so they run one at a time, after the projects that need no database.
           fileParallelism: false,
           sequence: { groupOrder: 1 },

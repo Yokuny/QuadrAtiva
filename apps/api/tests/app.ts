@@ -1,7 +1,7 @@
 import { createDb } from '@quadrativa/db';
 import { buildApp } from '../src/app.ts';
 
-export const ALLOWED_ORIGIN = 'http://localhost:15173';
+export const ALLOWED_ORIGIN = 'http://localhost:15273';
 
 /** The API over the test database, with its log in memory. Whoever creates it calls `app.close()`. */
 export const createTestApp = (databaseUrl = process.env.DATABASE_URL as string) => {
