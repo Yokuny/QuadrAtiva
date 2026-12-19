@@ -2,27 +2,22 @@ import { once } from 'node:events';
 import net, { type AddressInfo } from 'node:net';
 import type { ZodTypeProvider } from '@fastify/type-provider-zod';
 import { errorBodySchema } from '@quadrativa/contracts';
-import { createDb, type Db, sql } from '@quadrativa/db';
+import { sql } from '@quadrativa/db';
 import type { FastifyInstance, InjectOptions } from 'fastify';
-import { afterAll, afterEach, beforeAll, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeEach, expect, test } from 'vitest';
 import { z } from 'zod';
-import { buildApp } from './app.ts';
+import { createTestApp } from '../tests/app.ts';
 
-let db: Db;
 let app: FastifyInstance;
 
-beforeAll(() => {
-  db = createDb(process.env.DATABASE_URL as string);
-});
-afterAll(() => db.destroy());
-
 beforeEach(() => {
-  app = buildApp({ db });
+  const created = createTestApp();
+  app = created.app;
   const routes = app.withTypeProvider<ZodTypeProvider>();
   routes.get('/test/throw', () => {
     throw new Error('senha do cofre');
   });
-  routes.get('/test/sql', () => sql`SELECT segredo FROM tabela_secreta`.execute(db));
+  routes.get('/test/sql', () => sql`SELECT segredo FROM tabela_secreta`.execute(created.db));
   routes.get('/test/bad-response', { schema: { response: { 200: z.object({ data: z.number() }) } } }, () => {
     return { data: 'valor secreto' as unknown as number };
   });

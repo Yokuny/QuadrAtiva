@@ -327,9 +327,9 @@ T26 → T27 → T28 → T29 → T30
 
 **Done when**:
 
-- [ ] A linha tem id, método, rota, status e duração
-- [ ] O id do cabeçalho é o do log
-- [ ] Gate passa: `pnpm vitest run`
+- [x] A linha tem id, método, rota, status e duração
+- [x] O id do cabeçalho é o do log
+- [x] Gate passa: `pnpm vitest run`
 
 **Tests**: integration
 **Gate**: full
